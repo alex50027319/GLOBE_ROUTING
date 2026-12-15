@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AsymHop 비교</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.48 var(--font-sans,sans-serif);background:var(--background,#fff);color:var(--foreground,#132f45);margin:0;font-variant-numeric:tabular-nums}
+header,.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+select{padding:6px;border:1px solid var(--border,#ccd5db);border-radius:var(--radius,6px);font:inherit;background:var(--background,#fff);color:inherit}
+header{font-size:16px;margin-bottom:12px}select,small{font-size:12px}small{color:var(--muted-foreground,#536675)}
+.top{border-top:1px solid var(--border,#dae1e5);padding:12px 0 5px}.gain{font-weight:bold;color:var(--chart-2,#007263)}
+.row{display:grid;grid-template-columns:83px 1fr 79px;align-items:center;gap:6px;margin:5px 0;font-size:13px}.track{background:var(--muted,#edf2f6);border-radius:3px}.bar{border-radius:3px;height:14px}.row span:last-child{text-align:right}.row:last-child{font-weight:700}
+footer{margin-top:14px}
+</style><header><b>AsymHop · 고정 비대칭 링크</b><select aria-label="비교 지표"></select></header><main></main><footer><small id="help"></small></footer>
+<script>
+const data=DATA_HERE,names=['Fast','MC-1 Short','Fast-R','AsymHop'],labels=['고정 차단 10%','고정 차단 25%','두 조건 평균'],color=['var(--chart-1,#4b6991)','var(--chart-3,#9389bf)','var(--chart-5,#d48b33)','var(--chart-2,#007568)'];
+const sel=document.querySelector('select');
+data.forEach((v,i)=>sel.add(new Option(v.lab,i)));
+function draw(){
+ const ix=Number(sel.value),d=data[ix],pct=ix<2,cap=pct?100:Math.ceil(Math.max(...d.x.flat()));
+ document.querySelector('main').innerHTML=d.x.map((x,k)=>{
+ let delta=x[3]-x[0],y=(delta>=0?'+':'−')+Math.abs(delta).toFixed(pct?2:3)+(pct?'%p':d.unit);
+ return '<section><div class="top"><b>'+labels[k]+'</b><span class="gain">Fast 대비 '+y+'</span></div>'+x.map((a,j)=>'<div class="row"><span>'+names[j]+'</span><div class="track"><div class="bar" style="background:'+color[j]+';width:'+a*100/cap+'%"></div></div><span>'+a.toFixed(pct?2:3)+d.unit+'</span></div>').join('')+'</section>'
+ }).join('');
+ document.getElementById('help').textContent='ns-3.46 · 24대 · 640개 지형 · 조건별 7,680개 패킷. '+(pct?'높을수록 좋습니다.':'낮을수록 좋습니다. ')+(ix==4?'유휴 기준을 뺀 무선 에너지를 정시 도착 수로 나눴습니다.':'')+' Fast-R은 Fast에 같은 복구 절차와 방송 한도를 준 비교군입니다.'
+}
+sel.onchange=draw;draw()
+</script></html>

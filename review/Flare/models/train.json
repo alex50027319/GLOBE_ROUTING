@@ -1,0 +1,571 @@
+{
+  "samples": 11832,
+  "returns": 34195,
+  "fit": 10367,
+  "holdout": 1465,
+  "fixed": 7076,
+  "start_sha256": "702a21bd2eb8d430fa30cccbd7be6f77f0f766fdcf9e97dd546a826e73c837dd",
+  "end_sha256": "fc599e38251cf2402de7e952becde2ebb12a0f8b3b90bd98fe267734c3ac1cc7",
+  "history": [
+    {
+      "seed": 42,
+      "epoch": 0,
+      "train": 0.06522847712039948,
+      "holdout": 0.07488933950662613,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 1,
+      "train": 0.058345627039670944,
+      "holdout": 0.06617269665002823,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 2,
+      "train": 0.05604826658964157,
+      "holdout": 0.06372272223234177,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 3,
+      "train": 0.054618965834379196,
+      "holdout": 0.06274460256099701,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 4,
+      "train": 0.05340449512004852,
+      "holdout": 0.06253419071435928,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 5,
+      "train": 0.0523218959569931,
+      "holdout": 0.06233943998813629,
+      "chosen": true
+    },
+    {
+      "seed": 42,
+      "epoch": 6,
+      "train": 0.051469165831804276,
+      "holdout": 0.0627158060669899,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 7,
+      "train": 0.0512717179954052,
+      "holdout": 0.06334687024354935,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 8,
+      "train": 0.04990053176879883,
+      "holdout": 0.06257422268390656,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 9,
+      "train": 0.04892529919743538,
+      "holdout": 0.06268175691366196,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 10,
+      "train": 0.04820296913385391,
+      "holdout": 0.06260451674461365,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 11,
+      "train": 0.04746134951710701,
+      "holdout": 0.06286776065826416,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 12,
+      "train": 0.04695698618888855,
+      "holdout": 0.06305724382400513,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 13,
+      "train": 0.04629939794540405,
+      "holdout": 0.06370555609464645,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 14,
+      "train": 0.045718319714069366,
+      "holdout": 0.06314057111740112,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 15,
+      "train": 0.04525893181562424,
+      "holdout": 0.06419285386800766,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 0,
+      "train": 0.06516838073730469,
+      "holdout": 0.07625941932201385,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 1,
+      "train": 0.05811426416039467,
+      "holdout": 0.06832697987556458,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 2,
+      "train": 0.055892542004585266,
+      "holdout": 0.06602846086025238,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 3,
+      "train": 0.054425496608018875,
+      "holdout": 0.0656050369143486,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 4,
+      "train": 0.05327201634645462,
+      "holdout": 0.06512318551540375,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 5,
+      "train": 0.05210263654589653,
+      "holdout": 0.0650012344121933,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 6,
+      "train": 0.05137121304869652,
+      "holdout": 0.065147764980793,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 7,
+      "train": 0.0504632368683815,
+      "holdout": 0.06415819376707077,
+      "chosen": true
+    },
+    {
+      "seed": 77,
+      "epoch": 8,
+      "train": 0.049600936472415924,
+      "holdout": 0.06433022767305374,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 9,
+      "train": 0.04882199689745903,
+      "holdout": 0.06416478008031845,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 10,
+      "train": 0.04791773855686188,
+      "holdout": 0.06458226591348648,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 11,
+      "train": 0.04714033007621765,
+      "holdout": 0.06521376967430115,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 12,
+      "train": 0.04663565009832382,
+      "holdout": 0.06568608433008194,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 13,
+      "train": 0.045827869325876236,
+      "holdout": 0.0654563382267952,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 14,
+      "train": 0.045129191130399704,
+      "holdout": 0.06584419310092926,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 15,
+      "train": 0.04462238773703575,
+      "holdout": 0.06561251729726791,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 0,
+      "train": 0.06359422951936722,
+      "holdout": 0.0734001025557518,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 1,
+      "train": 0.057731203734874725,
+      "holdout": 0.0662965252995491,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 2,
+      "train": 0.05606364831328392,
+      "holdout": 0.06525015085935593,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 3,
+      "train": 0.0544353723526001,
+      "holdout": 0.06403957307338715,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 4,
+      "train": 0.05322602391242981,
+      "holdout": 0.06335793435573578,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 5,
+      "train": 0.05210385099053383,
+      "holdout": 0.063532754778862,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 6,
+      "train": 0.05131955072283745,
+      "holdout": 0.06302455067634583,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 7,
+      "train": 0.05041980743408203,
+      "holdout": 0.06296976655721664,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 8,
+      "train": 0.049672674387693405,
+      "holdout": 0.06303512305021286,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 9,
+      "train": 0.04884521663188934,
+      "holdout": 0.06293047219514847,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 10,
+      "train": 0.04835343360900879,
+      "holdout": 0.0631517693400383,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 11,
+      "train": 0.04742433875799179,
+      "holdout": 0.06265188753604889,
+      "chosen": true
+    },
+    {
+      "seed": 123,
+      "epoch": 12,
+      "train": 0.04682410508394241,
+      "holdout": 0.0631195455789566,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 13,
+      "train": 0.04592259228229523,
+      "holdout": 0.0628676638007164,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 14,
+      "train": 0.04563923925161362,
+      "holdout": 0.06313016265630722,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 15,
+      "train": 0.0449407696723938,
+      "holdout": 0.06315793097019196,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 0,
+      "train": 0.06317461282014847,
+      "holdout": 0.0708201676607132,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 1,
+      "train": 0.057873208075761795,
+      "holdout": 0.06475379317998886,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 2,
+      "train": 0.0558057464659214,
+      "holdout": 0.06343279778957367,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 3,
+      "train": 0.05446207895874977,
+      "holdout": 0.06285955756902695,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 4,
+      "train": 0.05339769646525383,
+      "holdout": 0.06302805244922638,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 5,
+      "train": 0.05279982462525368,
+      "holdout": 0.06188248097896576,
+      "chosen": true
+    },
+    {
+      "seed": 314,
+      "epoch": 6,
+      "train": 0.05156782642006874,
+      "holdout": 0.06244384124875069,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 7,
+      "train": 0.05095028877258301,
+      "holdout": 0.06257344782352448,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 8,
+      "train": 0.05007127299904823,
+      "holdout": 0.062127288430929184,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 9,
+      "train": 0.04935156926512718,
+      "holdout": 0.06253505498170853,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 10,
+      "train": 0.048765189945697784,
+      "holdout": 0.06357509642839432,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 11,
+      "train": 0.0481594018638134,
+      "holdout": 0.06351042538881302,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 12,
+      "train": 0.04727856069803238,
+      "holdout": 0.06372172385454178,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 13,
+      "train": 0.04683294892311096,
+      "holdout": 0.06434210389852524,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 14,
+      "train": 0.046431876718997955,
+      "holdout": 0.06400357931852341,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 15,
+      "train": 0.04560244828462601,
+      "holdout": 0.06472272425889969,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 0,
+      "train": 0.06645019352436066,
+      "holdout": 0.07599736750125885,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 1,
+      "train": 0.05851426720619202,
+      "holdout": 0.06738054007291794,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 2,
+      "train": 0.055514607578516006,
+      "holdout": 0.06515137851238251,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 3,
+      "train": 0.053870003670454025,
+      "holdout": 0.06462083011865616,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 4,
+      "train": 0.05272607132792473,
+      "holdout": 0.06407656520605087,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 5,
+      "train": 0.05179445818066597,
+      "holdout": 0.06352102011442184,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 6,
+      "train": 0.050752244889736176,
+      "holdout": 0.06406380236148834,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 7,
+      "train": 0.04978543147444725,
+      "holdout": 0.06316733360290527,
+      "chosen": true
+    },
+    {
+      "seed": 2718,
+      "epoch": 8,
+      "train": 0.049117594957351685,
+      "holdout": 0.06410770863294601,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 9,
+      "train": 0.048241421580314636,
+      "holdout": 0.06366746127605438,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 10,
+      "train": 0.047873713076114655,
+      "holdout": 0.06460098922252655,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 11,
+      "train": 0.047150786966085434,
+      "holdout": 0.06349388509988785,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 12,
+      "train": 0.04666103795170784,
+      "holdout": 0.06477127224206924,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 13,
+      "train": 0.04590374976396561,
+      "holdout": 0.06455124169588089,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 14,
+      "train": 0.04548944532871246,
+      "holdout": 0.0641731396317482,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 15,
+      "train": 0.044551435858011246,
+      "holdout": 0.06454908102750778,
+      "chosen": false
+    }
+  ]
+}

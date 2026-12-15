@@ -1,0 +1,25 @@
+{
+  "budget": 3,
+  "margin": 0.04,
+  "label": "b3m04",
+  "arms": [
+    "learn/mc/3/new.dat/0.04",
+    "rule/rule/3/-/0",
+    "warm/mc/3/old.dat/0.04",
+    "one/mc/1/new.dat/0.04"
+  ],
+  "switch": [
+    "sg/sg/1/switch.dat/0",
+    "sgplus/sgplus/3/switch.dat/0"
+  ],
+  "hashes": {
+    "review/Flare/PLAN.md": "02e5f5f28e3a7792f137b48ccc035cd0da969ba36f5b4692beb6b44ecbd978e5",
+    "review/Flare/development.csv": "4bc7788289ef2a01190bea75fcfda79287d7604778898ecae51cf313d26d61f8",
+    "review/Flare/models/new.dat": "fc599e38251cf2402de7e952becde2ebb12a0f8b3b90bd98fe267734c3ac1cc7",
+    "review/Flare/dev_keys.csv": "641d2df34f303b3e297341110e9cb92d545558282ed0659688d6a85c5b6d0620",
+    "review/Flare/test_keys.csv": "0b7551695344c86685605d44c54527f9b20117e7f89c7531f05527a14c8ed6e4",
+    "review/Flare/train_keys.csv": "648f131c4fb49ff1361cfe5567ccbcfbbe96c0d3e2cec4f1f3badb7b47d300b6",
+    "implementations/flare/fit.py": "dbb583720d0a09cf24efd1f5d516c2dd40ac85343c7befb5066715b9250b72e1",
+    "implementations/flare/select.py": "8f0c7e8418c9104ed95ff3673b5384c9541e82a1eac1bbd0e8e615d65c159e0d"
+  }
+}

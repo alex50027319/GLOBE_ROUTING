@@ -37,3 +37,14 @@ review/EchoRL/*.gz binary
 review/EchoRL/models/*.dat binary
 review/EchoRL/models/*.json text eol=lf
 review/EchoRL/figures/*.svg text eol=lf whitespace=-blank-at-eol
+implementations/flare/* text eol=lf
+tests/flare/* text eol=lf
+review/Flare/*.md text eol=lf
+review/Flare/*.json text eol=lf
+review/Flare/*.csv text eol=lf
+review/Flare/*.gz binary
+review/Flare/*.html text eol=lf
+review/Flare/models/*.dat binary
+review/Flare/models/*.json text eol=lf
+review/Flare/figures/*.svg text eol=lf whitespace=-blank-at-eol
+output/AsymHop/* binary

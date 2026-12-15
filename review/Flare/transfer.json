@@ -1,0 +1,202 @@
+{
+  "settings": {
+    "xu": [
+      40,
+      800,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "xue": [
+      25,
+      500,
+      13.9,
+      870,
+      125,
+      1,
+      512,
+      5.1
+    ],
+    "range250": [
+      40,
+      800,
+      20,
+      250,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "range300": [
+      40,
+      800,
+      20,
+      300,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "range400": [
+      40,
+      800,
+      20,
+      400,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "range450": [
+      40,
+      800,
+      20,
+      450,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "side400": [
+      40,
+      400,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "side600": [
+      40,
+      600,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "side1000": [
+      40,
+      1000,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "side1200": [
+      40,
+      1200,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "nodes20": [
+      20,
+      800,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "nodes30": [
+      30,
+      800,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "nodes50": [
+      50,
+      800,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "nodes60": [
+      60,
+      800,
+      20,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "speed5": [
+      40,
+      800,
+      5,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "speed10": [
+      40,
+      800,
+      10,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "speed40": [
+      40,
+      800,
+      40,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ],
+    "speed60": [
+      40,
+      800,
+      60,
+      350,
+      120,
+      3,
+      25,
+      0.1
+    ]
+  },
+  "draws": 20000,
+  "sampling_seed": 7411,
+  "profiles": 18,
+  "injections": 222000,
+  "runs": 1480,
+  "sha256": {
+    "review/Flare/transfer.csv": "084791abf0c99f358edcfd68f04238f1860f2883cb39dd558e5d32c4128ea26e",
+    "review/Flare/profiles.csv.gz": "6767a45547ecb0169183ee2e0c4da589a6f61718974eee8f8b09b1adc2114afb",
+    "review/Flare/models/new.dat": "fc599e38251cf2402de7e952becde2ebb12a0f8b3b90bd98fe267734c3ac1cc7",
+    "implementations/flare/profiles.py": "9ae48c6b6d57a35d0c1ab337db04febabae20203cbf8f162ec29dc491e4df256",
+    "implementations/flare/profile_run.py": "8f136e089e3011c1026fe0818a50ba25990aec45b9d0b6d55dfefc7135d1640c",
+    "implementations/flare/profile_stats.py": "09f777bd7e4e0557b1a293ba7ab847a351190bf85e3db1a9c81d9e13fc2940e4",
+    "implementations/flare/literature.py": "b5c695e010725ab13dffdd958c8205f0c70f4667b60c34514cf8f46abcd1cbde",
+    "review/Flare/sweep.csv.gz": "9f97f6a018c431ac343f70ff1b3f2bf8334f75468818cb6fe724d2d5afc6f715",
+    "review/Flare/sweep.csv": "26b6acdc3245caa61cc227a994bee4e02ed54d75e3232949cf671414e5011993",
+    "review/Flare/sweep_mean.csv": "abdd89c0af308f10a137914eb997c288dd4ef2b04381e6c7bb96df7c52ce092d",
+    "implementations/flare/profiles.sh": "2a60d7b17e5af2103cccf1ee48c7e866bceafe49fe739a709447fd924beaecfe"
+  }
+}

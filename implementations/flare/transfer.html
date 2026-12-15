@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>문헌 조건 비교</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font-sans,sans-serif);background:var(--background,#fff);color:var(--foreground,#1a3349);font-variant-numeric:tabular-nums}
+select{padding:6px;border:1px solid var(--border,#ccd5db);border-radius:var(--radius,6px);font:inherit;background:var(--background,#fff);color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+small,.foot{font-size:12px;color:var(--muted-foreground,#526373)}.row{display:grid;grid-template-columns:76px minmax(28px,1fr) 63px 74px;align-items:center;gap:4px;padding:6px 0;font-size:13px;border-bottom:1px solid var(--border,#e4eaec)}
+.row span:nth-last-child(-n+2){text-align:right}.track{background:var(--muted,#edf2f6);border-radius:2px}.bar{height:14px;border-radius:2px}.row:nth-child(2){font-weight:700}.foot{margin-top:10px}.head{font-size:11px}
+</style><header><select aria-label="시험 설정" id="study"><option>Evo-QGeo · 17개 설정 평균</option><option>Evo-QGeo · 40대 기본값</option><option>QEHLR · 25대 설정</option><option>기존 실험 · 24대 고정 차단</option></select><select aria-label="지표" id="metric"><option value="pdr">최종 전달률</option><option value="ddr8">8 ms 내 전달률</option><option value="delay_ms">도착 평균 지연</option><option value="tx_ms">누적 송신시간</option><option value="event_uj">프레임 에너지</option></select></header><small id="mark"></small><main></main><div class="foot">차이는 AsymHop에서 각 비교군을 뺀 값입니다. Evo-A는 논문 기반 변형판, Geo는 지리 전진 규칙입니다. R은 같은 복구 절차를 적용한 조건입니다. Fast와 Fast-R은 내부 비교군입니다.</div>
+<script>
+const dat=PROFILE_DATA,sel=document.getElementById('study'),idx=document.getElementById('metric');
+function draw(){
+ const j=sel.selectedIndex;idx.options[4].disabled=j>1;if(j>1 && idx.selectedIndex==4)idx.selectedIndex=0;
+ const list=dat[idx.value][j],p=idx.selectedIndex<2,en=idx.value=='event_uj';
+ const unit=p?'%':en?' mJ':' ms',best=list[0][1],max=p?100:Math.max(...list.map(x=>x[1])),value=v=>(v/(en?1000:1)).toFixed(p?2:3);
+ document.getElementById('mark').textContent=['정책당 25,500개 · 10개 반복 번호로 대응','정책당 1,500개 · 40대, 800 m, 350 m 반경','정책당 1,500개 · 모두 직접 통신 가능, QEHLR 자체는 미구현','정책당 15,360개 · 방향 차단 10%와 25%'][j]+(p?' · 높을수록 우수':' · 낮을수록 우수');
+ document.querySelector('main').innerHTML='<div class="row head"><span>기법</span><span></span><span>측정값</span><span>차이</span></div>'+list.map(([key,x],i)=>{
+ const d=best-x,c=i==0?'var(--chart-2,#008172)':key.startsWith('Evo')?'var(--chart-5,#bc6519)':key.startsWith('Fast')?'var(--chart-3,#7854a2)':'var(--chart-1,#426994)';
+ return '<div class="row"><span>'+key+'</span><div class="track"><div class="bar" style="width:'+100*x/max+'%;background:'+c+'"></div></div><span>'+value(x)+unit+'</span><span>'+(i==0?'기준':(d>0?'+':'')+value(d)+(p?'%p':unit))+'</span></div>'
+ }).join('')
+}
+sel.onchange=draw;idx.onchange=draw;draw()
+</script></html>
