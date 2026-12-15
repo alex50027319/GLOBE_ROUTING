@@ -21,3 +21,10 @@ review/EchoEnergy/score_dev.csv -text whitespace=cr-at-eol
 review/EchoEnergy/*.gz binary
 review/EchoEnergy/models/*.npz binary
 review/EchoEnergy/figures/*.svg text eol=lf whitespace=-blank-at-eol
+implementations/echo_ns3/* text eol=lf
+tests/echo_ns3/* text eol=lf
+review/EchoNS3/*.md text eol=lf
+review/EchoNS3/*.json text eol=lf
+review/EchoNS3/*.csv text eol=lf
+review/EchoNS3/*.gz binary
+review/EchoNS3/figures/*.svg text eol=lf whitespace=-blank-at-eol
