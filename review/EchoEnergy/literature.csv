@@ -1,0 +1,14 @@
+source,year,locator,method,reference,condition,measurement,unit,value,source_url
+Drones 10(5) 336,2026,Table 11,No QoS,,Star 15 m,EPSDP,mJ,0.89,https://www.mdpi.com/2504-446X/10/5/336
+Drones 10(5) 336,2026,Table 11,AI SMOTE EMERGENCY,,Star 15 m,EPSDP,mJ,0.62,https://www.mdpi.com/2504-446X/10/5/336
+Drones 10(5) 336,2026,Table 11,No QoS,,Rectangle 100 m,EPSDP,mJ,28.20,https://www.mdpi.com/2504-446X/10/5/336
+Drones 10(5) 336,2026,Table 11,AI SMOTE EMERGENCY,,Rectangle 100 m,EPSDP,mJ,19.33,https://www.mdpi.com/2504-446X/10/5/336
+Drones 10(5) 336,2026,Table 11,No QoS,,Square 400 m,EPSDP,mJ,612.70,https://www.mdpi.com/2504-446X/10/5/336
+Drones 10(5) 336,2026,Table 11,AI SMOTE EMERGENCY,,Square 400 m,EPSDP,mJ,428.89,https://www.mdpi.com/2504-446X/10/5/336
+Li et al. IEEE TCOM,2024,Fig. 9,RLFR,QNS,30 m/s,routing energy change,percent,-25.1,https://doi.org/10.1109/TCOMM.2024.3409561
+Li et al. IEEE TCOM,2024,Fig. 9,RLFR,QNS,30 m/s,delay change,percent,-32.3,https://doi.org/10.1109/TCOMM.2024.3409561
+TLQ-Geo,2026,Fig. 5,TLQ-Geo,QRCF,speed sweep,energy change,percent,-6.42,https://link.springer.com/article/10.1007/s44443-026-01229-w
+TLQ-Geo,2026,Fig. 7,TLQ-Geo,QRCF,speed sweep,PDR change,percent,1.69,https://link.springer.com/article/10.1007/s44443-026-01229-w
+TLQ-Geo,2026,Fig. 9,TLQ-Geo,QRCF,speed sweep,overhead change,percent,-10.97,https://link.springer.com/article/10.1007/s44443-026-01229-w
+TLQ-Geo,2026,Fig. 11,TLQ-Geo,QRCF,speed sweep,delay change,percent,9.09,https://link.springer.com/article/10.1007/s44443-026-01229-w
+TLQ-Geo,2026,Fig. 13,TLQ-Geo,QRCF,speed sweep,network lifetime change,percent,5.46,https://link.springer.com/article/10.1007/s44443-026-01229-w

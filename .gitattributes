@@ -12,3 +12,12 @@ review/EchoCDF/models/*.npz binary
 review/EchoCDF/*.gz binary
 review/Onward_Comparison/a100/*.npz binary
 review/Onward_Comparison/a100/*.gz binary
+implementations/echo_energy/* text eol=lf
+review/EchoEnergy/*.md text eol=lf
+review/EchoEnergy/*.json text eol=lf
+review/EchoEnergy/*.csv text eol=lf
+review/EchoEnergy/cache_dev.csv -text whitespace=cr-at-eol
+review/EchoEnergy/score_dev.csv -text whitespace=cr-at-eol
+review/EchoEnergy/*.gz binary
+review/EchoEnergy/models/*.npz binary
+review/EchoEnergy/figures/*.svg text eol=lf whitespace=-blank-at-eol

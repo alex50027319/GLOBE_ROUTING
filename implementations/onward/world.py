@@ -133,6 +133,8 @@ class World:
         received=(np.sum(delta*delta,axis=2)<=R**2) & (
             rng_for(self.key,'hello-rx').random((len(vs),N))>=c.hello_loss)
         received[np.arange(len(vs)),vs]=False
+        if hasattr(self, 'hello_mask'):
+            received &= self.hello_mask[vs, :]
         observed=origin+rng_for(self.key,'nav-noise').normal(0,c.noise_m,origin.shape)
         cache=[{} for _ in range(N)]
         encode_extra=getattr(self,'encode_extra',None)

@@ -89,8 +89,17 @@ def run_episode(w:World,policy:str,ranker=None,record=None,force=()):
                 record.append((tuple(route[1:]),choices,state,v))
         if step<len(force) and force[step]!=v:
             raise AssertionError('inconsistent forced prefix')
+        retry=getattr(ranker,'on_retry',None)
+        tried=set()
         for attempt in range(cfg.arq):
-            if attempt: elapsed+=attempt
+            if attempt:
+                elapsed+=attempt
+                if retry is not None and v not in visited:
+                    v=retry(view,choices,frozenset(visited),v,frozenset(tried),
+                            (step,elapsed,backtracks))
+                    if not any(c.node==v for c in choices):
+                        raise ValueError("invalid retry candidate")
+            tried.add(v)
             status=w.transmit(u,v,elapsed,attempt)
             elapsed+=5
             used+=FRAME_BYTES

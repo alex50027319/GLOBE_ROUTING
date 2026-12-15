@@ -1,0 +1,26 @@
+{
+  "profile": [
+    2.0,
+    false
+  ],
+  "setting": [
+    "fit",
+    0.35,
+    0.12
+  ],
+  "files": {
+    "review/EchoEnergy/models/cdf_1_123.npz": "91a4943b02b6a5f92d4c67e45b9834788c62d5cee074ccc814b39e912d988809",
+    "review/EchoEnergy/models/cdf_1_2718.npz": "ba4f180d5d33036671a045d0727950b34e73a7600de151bdcc43c88456ed5c24",
+    "review/EchoEnergy/models/cdf_1_314.npz": "741e42427e601094ea89e10fc4c9ed6581f11eab4842e67d0ac696e76b217dcf",
+    "review/EchoEnergy/models/cdf_1_42.npz": "35bd0f288ddd79f62b6d3c4925b94727aecf654f1e38c8f6cac226fd39ad7349",
+    "review/EchoEnergy/models/cdf_1_77.npz": "713ae857c0eaeef8b939d5b58913863d97107373853377728b8a74efd91c6b71",
+    "review/EchoCDF/models/cdf_1_123.npz": "820fd28ac6e8fefdd9667b56db233920294cf49b9f8fab5d0d397f20eff7c3e9",
+    "review/EchoCDF/models/cdf_1_2718.npz": "f887808e6e7a43a2db774423d93e027053967ec6b71b639c883399334962d7ac",
+    "review/EchoCDF/models/cdf_1_314.npz": "dcc4bd3dea1be9979cef9955c6a05df8c56206e8daaa2547cd9094f6a3658e58",
+    "review/EchoCDF/models/cdf_1_42.npz": "1dcca658e01d87281030aeebc7809a09119781444f161f6844bae76933d380c9",
+    "review/EchoCDF/models/cdf_1_77.npz": "e900892a5f90cf0c0408e9083ab124906c1d8cd0cfa33aa4cbaa86f704c42673",
+    "implementations/echo_energy/core.py": "eb2fc1b963e9fe46b1e5769ea1a9dab8255191138d79bc1fd5806d1f5236bc63",
+    "implementations/echo_energy/tune.py": "9af6288ee7c9bb546ac7138c79c7667819fc05b0349585814965bc6dd6df88eb",
+    "review/EchoEnergy/PLAN.md": "2ad5de99ea367a07f53cb3e1e63caa22ed316d20408d4856bfbcbfe0a979223b"
+  }
+}

@@ -1,5 +1,7 @@
 # SwitchGLOBE
 
+**Echo-CDF 통신 에너지 튜닝**　[기법·재현 절차](review/EchoEnergy/README.md) · [성능 및 에너지 보고서 PDF](output/pdf/EchoCDF-Energy.pdf) · [공통 시뮬레이터 결과](review/EchoEnergy/metrics.csv)
+
 **2026-12-15 후속 연구**　[Echo-CDF 설계와 재현 명령](review/EchoCDF/README.md) · [13개 정책 비교 보고서 PDF](output/pdf/EchoCDF.pdf) · [조건별 결과](review/EchoCDF/cells.csv)
 
 기존 SwitchGLOBE는 그대로 유지했다. 후속 연구는 단일 목적지 3D 패킷 시뮬레이터에서 1 B 거리 벡터와 기한별 도착 확률을 평가한다.
