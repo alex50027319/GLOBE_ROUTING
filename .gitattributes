@@ -28,3 +28,12 @@ review/EchoNS3/*.json text eol=lf
 review/EchoNS3/*.csv text eol=lf
 review/EchoNS3/*.gz binary
 review/EchoNS3/figures/*.svg text eol=lf whitespace=-blank-at-eol
+implementations/echo_rl/* text eol=lf
+tests/echo_rl/* text eol=lf
+review/EchoRL/*.md text eol=lf
+review/EchoRL/*.json text eol=lf
+review/EchoRL/*.csv text eol=lf
+review/EchoRL/*.gz binary
+review/EchoRL/models/*.dat binary
+review/EchoRL/models/*.json text eol=lf
+review/EchoRL/figures/*.svg text eol=lf whitespace=-blank-at-eol

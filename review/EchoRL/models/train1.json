@@ -1,0 +1,851 @@
+{
+  "samples": 14347,
+  "available_actions": 41331,
+  "fit": 12543,
+  "holdout": 1804,
+  "fit_keys": 426,
+  "holdout_keys": 60,
+  "sha256": "702a21bd2eb8d430fa30cccbd7be6f77f0f766fdcf9e97dd546a826e73c837dd",
+  "history": [
+    {
+      "seed": 42,
+      "epoch": 0,
+      "train": 0.10453907400369644,
+      "holdout": 0.12661761045455933,
+      "paired_return_gain": -0.07352107763290405,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 1,
+      "train": 0.05098920315504074,
+      "holdout": 0.06056274101138115,
+      "paired_return_gain": -0.0017187525518238544,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 2,
+      "train": 0.0463784858584404,
+      "holdout": 0.05576048418879509,
+      "paired_return_gain": -0.0039137862622737885,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 3,
+      "train": 0.04385004937648773,
+      "holdout": 0.053186673671007156,
+      "paired_return_gain": 0.00823262520134449,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 4,
+      "train": 0.04173407331109047,
+      "holdout": 0.05140458419919014,
+      "paired_return_gain": 0.00805918499827385,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 5,
+      "train": 0.040826573967933655,
+      "holdout": 0.05172255262732506,
+      "paired_return_gain": 0.00872202217578888,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 6,
+      "train": 0.039599012583494186,
+      "holdout": 0.05114240199327469,
+      "paired_return_gain": 0.00029862046358175576,
+      "chosen": true
+    },
+    {
+      "seed": 42,
+      "epoch": 7,
+      "train": 0.03832818567752838,
+      "holdout": 0.05127553269267082,
+      "paired_return_gain": 0.004312541335821152,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 8,
+      "train": 0.03778407722711563,
+      "holdout": 0.052037566900253296,
+      "paired_return_gain": 0.004557296168059111,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 9,
+      "train": 0.03682122752070427,
+      "holdout": 0.052032291889190674,
+      "paired_return_gain": 0.004122549202293158,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 10,
+      "train": 0.03598712384700775,
+      "holdout": 0.05138247832655907,
+      "paired_return_gain": -0.002982303500175476,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 11,
+      "train": 0.0353521890938282,
+      "holdout": 0.05251169577240944,
+      "paired_return_gain": -0.0033672438003122807,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 12,
+      "train": 0.034321874380111694,
+      "holdout": 0.05239463970065117,
+      "paired_return_gain": -0.0019831566605716944,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 13,
+      "train": 0.03403669223189354,
+      "holdout": 0.052561961114406586,
+      "paired_return_gain": 0.004449961706995964,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 14,
+      "train": 0.03335963189601898,
+      "holdout": 0.05333712324500084,
+      "paired_return_gain": -0.002401411999017,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 15,
+      "train": 0.032422639429569244,
+      "holdout": 0.05343364551663399,
+      "paired_return_gain": -0.0030830036848783493,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 16,
+      "train": 0.03201201558113098,
+      "holdout": 0.053269580006599426,
+      "paired_return_gain": -0.004246961325407028,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 17,
+      "train": 0.03143775835633278,
+      "holdout": 0.05446644127368927,
+      "paired_return_gain": -0.006377857644110918,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 18,
+      "train": 0.03077787347137928,
+      "holdout": 0.05366062372922897,
+      "paired_return_gain": -0.005850439891219139,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 19,
+      "train": 0.03097035363316536,
+      "holdout": 0.05472102761268616,
+      "paired_return_gain": -0.0019121484365314245,
+      "chosen": false
+    },
+    {
+      "seed": 42,
+      "epoch": 20,
+      "train": 0.030254287645220757,
+      "holdout": 0.05450889468193054,
+      "paired_return_gain": -0.002570443321019411,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 0,
+      "train": 0.09732569009065628,
+      "holdout": 0.11495836079120636,
+      "paired_return_gain": -0.03546815365552902,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 1,
+      "train": 0.050716228783130646,
+      "holdout": 0.06003917381167412,
+      "paired_return_gain": -0.002253703074529767,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 2,
+      "train": 0.04571398347616196,
+      "holdout": 0.055427055805921555,
+      "paired_return_gain": -0.001905940705910325,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 3,
+      "train": 0.04377804696559906,
+      "holdout": 0.05392688512802124,
+      "paired_return_gain": -0.002296947408467531,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 4,
+      "train": 0.042247869074344635,
+      "holdout": 0.05274413898587227,
+      "paired_return_gain": -0.0009530968964099884,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 5,
+      "train": 0.04078778624534607,
+      "holdout": 0.051958490163087845,
+      "paired_return_gain": 0.0031102567445486784,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 6,
+      "train": 0.039243463426828384,
+      "holdout": 0.051507554948329926,
+      "paired_return_gain": 0.007743050344288349,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 7,
+      "train": 0.038244958966970444,
+      "holdout": 0.05143890529870987,
+      "paired_return_gain": 0.0006994779105298221,
+      "chosen": true
+    },
+    {
+      "seed": 77,
+      "epoch": 8,
+      "train": 0.037164635956287384,
+      "holdout": 0.05181824043393135,
+      "paired_return_gain": -0.0013633876806125045,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 9,
+      "train": 0.036629095673561096,
+      "holdout": 0.05246388539671898,
+      "paired_return_gain": 0.0009956855792552233,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 10,
+      "train": 0.03575199842453003,
+      "holdout": 0.05298016965389252,
+      "paired_return_gain": -0.003005678066983819,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 11,
+      "train": 0.035157982259988785,
+      "holdout": 0.05328209325671196,
+      "paired_return_gain": -0.000741889700293541,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 12,
+      "train": 0.03385915979743004,
+      "holdout": 0.05256400629878044,
+      "paired_return_gain": -0.0006855612155050039,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 13,
+      "train": 0.032958582043647766,
+      "holdout": 0.05346265807747841,
+      "paired_return_gain": -0.002406055573374033,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 14,
+      "train": 0.03295076638460159,
+      "holdout": 0.054165344685316086,
+      "paired_return_gain": -0.001544116879813373,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 15,
+      "train": 0.032103218138217926,
+      "holdout": 0.053613174706697464,
+      "paired_return_gain": 7.438263128278777e-05,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 16,
+      "train": 0.031376421451568604,
+      "holdout": 0.054652631282806396,
+      "paired_return_gain": -0.0024322501849383116,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 17,
+      "train": 0.03093518689274788,
+      "holdout": 0.05437679961323738,
+      "paired_return_gain": -0.010229259729385376,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 18,
+      "train": 0.030086535960435867,
+      "holdout": 0.05487613379955292,
+      "paired_return_gain": -0.0006568354438059032,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 19,
+      "train": 0.029712717980146408,
+      "holdout": 0.05484343320131302,
+      "paired_return_gain": -0.0049021583981812,
+      "chosen": false
+    },
+    {
+      "seed": 77,
+      "epoch": 20,
+      "train": 0.029264051467180252,
+      "holdout": 0.05471092835068703,
+      "paired_return_gain": -0.007585282437503338,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 0,
+      "train": 0.12016905099153519,
+      "holdout": 0.13856790959835052,
+      "paired_return_gain": -0.10194886475801468,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 1,
+      "train": 0.0526835061609745,
+      "holdout": 0.0616573803126812,
+      "paired_return_gain": 0.0015179247129708529,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 2,
+      "train": 0.047586001455783844,
+      "holdout": 0.056803539395332336,
+      "paired_return_gain": -0.005842434708029032,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 3,
+      "train": 0.04463225230574608,
+      "holdout": 0.053797099739313126,
+      "paired_return_gain": 0.00016204643179662526,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 4,
+      "train": 0.04329703003168106,
+      "holdout": 0.053554873913526535,
+      "paired_return_gain": 0.0016726834001019597,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 5,
+      "train": 0.04159662127494812,
+      "holdout": 0.052694596350193024,
+      "paired_return_gain": -0.005846512038260698,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 6,
+      "train": 0.040579769760370255,
+      "holdout": 0.05192716419696808,
+      "paired_return_gain": -0.00422660494223237,
+      "chosen": true
+    },
+    {
+      "seed": 123,
+      "epoch": 7,
+      "train": 0.03980003669857979,
+      "holdout": 0.05242100730538368,
+      "paired_return_gain": -0.005023350939154625,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 8,
+      "train": 0.0383434034883976,
+      "holdout": 0.052006788551807404,
+      "paired_return_gain": -0.004386647138744593,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 9,
+      "train": 0.03727452829480171,
+      "holdout": 0.05227983370423317,
+      "paired_return_gain": -0.005540729034692049,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 10,
+      "train": 0.03671981021761894,
+      "holdout": 0.05240805447101593,
+      "paired_return_gain": -0.0014721897896379232,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 11,
+      "train": 0.03578643873333931,
+      "holdout": 0.05267376825213432,
+      "paired_return_gain": -0.0072427853010594845,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 12,
+      "train": 0.03517727926373482,
+      "holdout": 0.05302606523036957,
+      "paired_return_gain": -0.002438206458464265,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 13,
+      "train": 0.03392548859119415,
+      "holdout": 0.053382497280836105,
+      "paired_return_gain": -0.006309685297310352,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 14,
+      "train": 0.03358085826039314,
+      "holdout": 0.05297132581472397,
+      "paired_return_gain": -0.002908790949732065,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 15,
+      "train": 0.03297153860330582,
+      "holdout": 0.053589433431625366,
+      "paired_return_gain": -0.009152540005743504,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 16,
+      "train": 0.03228959068655968,
+      "holdout": 0.053665921092033386,
+      "paired_return_gain": -0.0066850981675088406,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 17,
+      "train": 0.031505364924669266,
+      "holdout": 0.0544515885412693,
+      "paired_return_gain": -0.006718089338392019,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 18,
+      "train": 0.03148912265896797,
+      "holdout": 0.054879993200302124,
+      "paired_return_gain": -0.00632978230714798,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 19,
+      "train": 0.031130075454711914,
+      "holdout": 0.0559040829539299,
+      "paired_return_gain": -0.016342876479029655,
+      "chosen": false
+    },
+    {
+      "seed": 123,
+      "epoch": 20,
+      "train": 0.030405765399336815,
+      "holdout": 0.0557590015232563,
+      "paired_return_gain": -0.011289863847196102,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 0,
+      "train": 0.10257318615913391,
+      "holdout": 0.12505117058753967,
+      "paired_return_gain": -0.05025508254766464,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 1,
+      "train": 0.05107240006327629,
+      "holdout": 0.06129128113389015,
+      "paired_return_gain": -0.0017945235595107079,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 2,
+      "train": 0.046170033514499664,
+      "holdout": 0.056002046912908554,
+      "paired_return_gain": -0.0028932197019457817,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 3,
+      "train": 0.04402432218194008,
+      "holdout": 0.05385291948914528,
+      "paired_return_gain": -0.0013485795352607965,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 4,
+      "train": 0.042527444660663605,
+      "holdout": 0.05315548554062843,
+      "paired_return_gain": -0.008926402777433395,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 5,
+      "train": 0.04096091911196709,
+      "holdout": 0.052416808903217316,
+      "paired_return_gain": -0.0043754479847848415,
+      "chosen": true
+    },
+    {
+      "seed": 314,
+      "epoch": 6,
+      "train": 0.04004434496164322,
+      "holdout": 0.05296185612678528,
+      "paired_return_gain": -0.0021990304812788963,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 7,
+      "train": 0.038743216544389725,
+      "holdout": 0.052696362137794495,
+      "paired_return_gain": -0.0034108019899576902,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 8,
+      "train": 0.038061097264289856,
+      "holdout": 0.05288859084248543,
+      "paired_return_gain": -0.002232855884358287,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 9,
+      "train": 0.03703110292553902,
+      "holdout": 0.05333675444126129,
+      "paired_return_gain": -0.0032741392496973276,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 10,
+      "train": 0.036487285047769547,
+      "holdout": 0.053573038429021835,
+      "paired_return_gain": -0.007755370810627937,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 11,
+      "train": 0.03526626154780388,
+      "holdout": 0.0533398762345314,
+      "paired_return_gain": -0.005264632869511843,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 12,
+      "train": 0.034669533371925354,
+      "holdout": 0.05422312021255493,
+      "paired_return_gain": -0.0048134829849004745,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 13,
+      "train": 0.03400007635354996,
+      "holdout": 0.053916580975055695,
+      "paired_return_gain": -0.0040810564532876015,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 14,
+      "train": 0.03358743339776993,
+      "holdout": 0.05407724156975746,
+      "paired_return_gain": -0.008949249051511288,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 15,
+      "train": 0.03241247683763504,
+      "holdout": 0.05453347787261009,
+      "paired_return_gain": -0.009634962305426598,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 16,
+      "train": 0.03235326707363129,
+      "holdout": 0.05530580133199692,
+      "paired_return_gain": -0.008589336648583412,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 17,
+      "train": 0.0318775549530983,
+      "holdout": 0.055606547743082047,
+      "paired_return_gain": -0.011282765306532383,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 18,
+      "train": 0.03092961199581623,
+      "holdout": 0.05559096112847328,
+      "paired_return_gain": -0.015748286619782448,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 19,
+      "train": 0.030880315229296684,
+      "holdout": 0.05555031821131706,
+      "paired_return_gain": -0.01269360352307558,
+      "chosen": false
+    },
+    {
+      "seed": 314,
+      "epoch": 20,
+      "train": 0.030786024406552315,
+      "holdout": 0.0584285743534565,
+      "paired_return_gain": -0.021003536880016327,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 0,
+      "train": 0.10965435206890106,
+      "holdout": 0.13162441551685333,
+      "paired_return_gain": -0.02516648918390274,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 1,
+      "train": 0.0524064302444458,
+      "holdout": 0.06273380666971207,
+      "paired_return_gain": -0.00802027527242899,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 2,
+      "train": 0.04619918391108513,
+      "holdout": 0.05530639365315437,
+      "paired_return_gain": -0.0010215329239144921,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 3,
+      "train": 0.044015124440193176,
+      "holdout": 0.05332169309258461,
+      "paired_return_gain": -0.0003121635236311704,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 4,
+      "train": 0.042340781539678574,
+      "holdout": 0.052212703973054886,
+      "paired_return_gain": 0.0011912023182958364,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 5,
+      "train": 0.041210029274225235,
+      "holdout": 0.051638007164001465,
+      "paired_return_gain": 0.006243476644158363,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 6,
+      "train": 0.04044618830084801,
+      "holdout": 0.05222022905945778,
+      "paired_return_gain": -0.005054269917309284,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 7,
+      "train": 0.03952689468860626,
+      "holdout": 0.05132365599274635,
+      "paired_return_gain": -0.0003453285316936672,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 8,
+      "train": 0.0381716713309288,
+      "holdout": 0.05135400593280792,
+      "paired_return_gain": -0.0015311214374378324,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 9,
+      "train": 0.037479110062122345,
+      "holdout": 0.05149814486503601,
+      "paired_return_gain": -0.007231817115098238,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 10,
+      "train": 0.03654921054840088,
+      "holdout": 0.05135633796453476,
+      "paired_return_gain": 0.00035937409847974777,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 11,
+      "train": 0.035819217562675476,
+      "holdout": 0.05164763703942299,
+      "paired_return_gain": -0.00015178052126429975,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 12,
+      "train": 0.035244204103946686,
+      "holdout": 0.051283665001392365,
+      "paired_return_gain": -0.0005344024975784123,
+      "chosen": true
+    },
+    {
+      "seed": 2718,
+      "epoch": 13,
+      "train": 0.034312959760427475,
+      "holdout": 0.05195720121264458,
+      "paired_return_gain": 6.38866640656488e-06,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 14,
+      "train": 0.033853039145469666,
+      "holdout": 0.05187024921178818,
+      "paired_return_gain": -0.005492174066603184,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 15,
+      "train": 0.03321647644042969,
+      "holdout": 0.05200621485710144,
+      "paired_return_gain": -0.0018833711510524154,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 16,
+      "train": 0.03228861093521118,
+      "holdout": 0.05253554880619049,
+      "paired_return_gain": -0.0008067339076660573,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 17,
+      "train": 0.032280053943395615,
+      "holdout": 0.05215791240334511,
+      "paired_return_gain": 0.001830574357882142,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 18,
+      "train": 0.03288865461945534,
+      "holdout": 0.053463708609342575,
+      "paired_return_gain": -0.0002728983527049422,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 19,
+      "train": 0.030826903879642487,
+      "holdout": 0.05215345323085785,
+      "paired_return_gain": -0.00032543117413297296,
+      "chosen": false
+    },
+    {
+      "seed": 2718,
+      "epoch": 20,
+      "train": 0.030367311090230942,
+      "holdout": 0.05330587923526764,
+      "paired_return_gain": -0.002240686910226941,
+      "chosen": false
+    }
+  ]
+}

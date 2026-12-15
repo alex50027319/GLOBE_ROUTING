@@ -1,0 +1,20 @@
+{
+  "selected": "q2",
+  "arms": [
+    "q2/mc/2/q1.dat/0.04",
+    "q1/mc/1/q1.dat/0.1",
+    "mode/mode/2/q1.dat/0.04",
+    "rank/rank/2/q1.dat/0.04"
+  ],
+  "hashes": {
+    "PLAN.md": "be5f3db3d922497a4ab2d7a4e78d656969339fe43301f0260cf181a355934bee",
+    "selection.csv": "adbcb9302f32bcc486d8c3c74395518937b4393ab31970c0c7931f996acbabe0",
+    "dev_keys.csv": "4d802ac1d870308575a44788517ef3daf6f4febf03f768b90d67a57121b73846",
+    "test_keys.csv": "fdab7bfaded06db32de6c4a56b433b0890698de005968963b848f4ed351dacd7",
+    "train_keys.csv": "a033e2e96b7266b7667345f17106a2a1d25ff0f5fef695308431db2f93dfa6cf",
+    "q1.dat": "702a21bd2eb8d430fa30cccbd7be6f77f0f766fdcf9e97dd546a826e73c837dd",
+    "q2.dat": "3b184de039d5fecfc9cfc2b45ea3bc8e11f019efa0b2fabad17bf914e20354bd",
+    "control.h": "b56230eea0b41b8fb6eab935784a767c9906fa9d5ca9c4c27d09b2797b5f24b8",
+    "build.py": "63de12b305f991e9f3a375835ed4d820ab8c3e7ce81dd43f0c4c50c39998776b"
+  }
+}
