@@ -1,0 +1,19 @@
+{
+  "seed": 314,
+  "worlds": 3200,
+  "device": "cuda",
+  "steps": {
+    "evo": 18281,
+    "rdqn": 9835,
+    "gat": 9822
+  },
+  "updates": {
+    "evo": 18281,
+    "rdqn": 2443,
+    "gat": 2440
+  },
+  "torch": "2.14.1+cu130",
+  "accelerator": "NVIDIA A100-SXM4-40GB",
+  "train_seconds": 148.950527508,
+  "seconds": 217.13384003999994
+}

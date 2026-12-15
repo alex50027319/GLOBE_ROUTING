@@ -1,0 +1,14 @@
+# Keep byte-level fingerprints reproducible on Windows and Linux.
+implementations/echo_cdf/* text eol=lf
+implementations/onward/*.py text eol=lf
+implementations/onward_compare/* text eol=lf
+review/Onward_Comparison/a100/*.json text eol=lf
+review/EchoCDF/selection.json -text whitespace=cr-at-eol
+review/EchoCDF/development.csv -text whitespace=cr-at-eol
+# Matplotlib wraps path commands after spaces.
+review/EchoCDF/figures/*.svg text eol=lf whitespace=-blank-at-eol
+review/Onward_Comparison/a100/figures/*.svg text eol=lf whitespace=-blank-at-eol
+review/EchoCDF/models/*.npz binary
+review/EchoCDF/*.gz binary
+review/Onward_Comparison/a100/*.npz binary
+review/Onward_Comparison/a100/*.gz binary

@@ -1,0 +1,20 @@
+{
+  "replayed": 3328,
+  "mismatches": {
+    "delivered": 0,
+    "route": 1,
+    "elapsed_ms": 1,
+    "attempts": 1,
+    "tx_total_bytes": 1,
+    "control_bytes": 0,
+    "backtracks": 0,
+    "hops": 1,
+    "terminal_reason": 0
+  },
+  "historical_pairs": 12800,
+  "route_changes": 77,
+  "intervention_changes": 66,
+  "stop_wins": 1,
+  "risk_wins": 1,
+  "joint": 9579
+}

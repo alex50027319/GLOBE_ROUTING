@@ -1,0 +1,55 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAV 패킷 라우팅 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#142e44;font-family:"Malgun Gothic",sans-serif;font-size:14px}
+main{max-width:1160px;margin:24px auto;padding:14px 28px 30px} header{border-top:4px solid #103650;padding-top:16px}
+header div{font:bold 12px Arial;letter-spacing:.09em;color:#007463}header span{float:right;color:#526679;letter-spacing:0}
+h1{letter-spacing:-.045em;font-size:30px;margin:12px 0 6px} p{color:#4b6071;margin:4px 0 16px;line-height:1.65;word-break:keep-all}
+section{background:white;border:1px solid #d8e2e8;border-radius:14px;padding:18px 22px;margin:15px 0}
+.filters{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+label{font-weight:bold;font-size:12px;color:#516b7c}select{width:100%;border:1px solid #bdced8;padding:8px;border-radius:6px;background:white;font:inherit;font-size:14px;color:#13374b;margin-top:6px}
+button{font:inherit;border-radius:6px;background:#f2f7fa;border:1px solid #d7e5ed;color:#19374b;cursor:pointer;padding:6px 13px;margin:12px 8px 0 0}
+button:hover,button:focus{background:#d4ece8}h2{font-size:18px;letter-spacing:-.04em;margin:0 0 6px}h2 span{float:right;font-size:13px;color:#547085;font-weight:400}
+#rows{display:grid;gap:3px;font:14px Arial;font-variant-numeric:tabular-nums;min-width:685px}.row{display:grid;grid-template-columns:165px minmax(160px,1fr) 85px 90px 92px 88px;align-items:center;padding:8px 10px;border-radius:5px}
+.row :nth-child(n+3){text-align:right}.header{font-size:12px;color:#526679;background:#f1f6f9}
+.hit{background:#e2f5ef;color:#006558;font-weight:700}.track{height:12px;background:#eaf0f4;border-radius:3px}.track i{display:block;height:100%;background:#446b8a;border-radius:3px}
+.metric{display:flex;align-items:center;gap:15px;margin:8px 0 14px;flex-wrap:wrap}.metric select{width:auto;min-width:170px;margin:0}.scroll{overflow:auto}
+#take{background:#0f3048;color:white;padding:13px 18px;font-size:15px;border-radius:8px;margin:0 0 12px;line-height:1.6}small{display:block;color:#556e7c;margin-top:14px;line-height:1.65}
+@media(max-width:780px){main{padding:12px;margin-top:0}.filters{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}section{padding:14px}header span,h2 span{display:block;float:none;margin:6px 0}}
+</style></head><body><main>
+<header><div>FANET　/　COMMON TEST SET <span>%%DEVICE%%　·　3D 패킷 시뮬레이션</span></div>
+<h1>기한 내에 패킷을 가장 많이 전달한 정책은?</h1><p>24대 UAV · 통신 반경 150 m · 최대 3회 전송 · 역추적 1회 · 1,600개 지형을 모든 정책에 공통 적용했습니다.</p></header>
+<section><div class="filters" id="filters"></div><div>
+<button onclick="preset({})">전체 조건</button><button onclick="preset({population:'bottleneck',deadline:25})">병목 25 ms</button>
+<button onclick="preset({population:'bottleneck',deadline:50})">병목 50 ms</button>
+<button onclick="preset({population:'bottleneck',generator:'B',hello:25})">이동 중계 · 비컨 손실 25%</button>
+</div><small>병목 A는 분기, B는 이동 중계입니다. 일반 A는 경유점, B는 집단 이동입니다. 각 조건의 표본 수가 같아 선택된 조건을 동등하게 평균합니다.</small></section>
+<section><h2>정책별 전달 성능 <span id="counts"></span></h2>
+<div class="metric">순위 기준<select id="metric"><option value="ddr">기한 내 전달률 DDR</option><option value="pdr">전체 전달률 PDR</option></select>
+비교 기준<select id="reference"></select></div>
+<div id="take"></div><div class="scroll"><div id="rows"></div></div>
+<small>막대 축은 0~100%입니다. 차이는 비교 기준 대비 %p이고 송신량은 투입 패킷당 제어·데이터·ACK를 합산한 kB입니다. 소진은 더 이상 진행할 후보가 없던 비율입니다.<br>
+* 기존 연구의 공통 환경 변형판　† 아키텍처 대조군　R은 역추적 1회입니다. 같은 기법의 학습 시드는 지형 내에서 평균했습니다. 필터 선택 결과는 탐색용입니다.</small></section>
+<section><h2>어떻게 읽을까</h2><p>First gain은 추정 이득이 양수가 되는 첫 시점에 경로를 최대 한 번 바꿉니다. Risk only는 후보 소진 위험을, Stop only는 이후 개입할 기회의 가치를 추가합니다. Stop + risk는 둘을 함께 적용합니다. Fixed 1 B는 출구가 없다는 비컨만 감점합니다.</p>
+<p>학습 시뮬레이터의 표현과 보상은 기법마다 다릅니다. 이 화면의 값은 동일한 새 지형에서 다시 측정한 결과입니다. 2차원 원고 집계와 외부 논문에서 보고한 절대 수치는 합산하지 않았습니다. 실제 채널 경합, 탑재 CPU 지연, 추가 상태 직렬화는 측정하지 않았습니다.</p></section>
+</main>
+<script>
+const data=/*ROWS*/, names=/*LABELS*/, el=id=>document.getElementById(id);
+const opts={population:['시나리오',{bottleneck:'병목',ordinary:'일반'}],generator:['생성기',{A:'A',B:'B'}],speed_mps:['속도',{10:'10 m/s',30:'30 m/s'}],post_tx_pct:['데이터 손실',{0:'0%',15:'15%'}],hello:['비컨 손실',{10:'10%',25:'25%'}],deadline:['기한',{25:'25 ms',35:'35 ms',50:'50 ms',100:'100 ms'}]};
+function option(k,v){return '<option value="'+k+'">'+v+'</option>'}
+for(let [k,[t,m]] of Object.entries(opts))el('filters').innerHTML+='<label>'+t+'<select id="'+k+'">'+option('','전체')+Object.entries(m).map(([i,l])=>option(i,l)).join('')+'</select></label>';
+el('reference').innerHTML=Object.entries(names).map(([i,l])=>option(i,l)).join('');
+el('reference').value='local';
+function preset(chosen){for(let id of Object.keys(opts))el(id).value=chosen[id]??'';draw()}
+function draw(){
+const q=data.filter(r=>Object.keys(opts).every(k=>!el(k).value||el(k).value===String(r[k]))),v=el('metric').value;
+const n=new Set(q.map(r=>[r.population,r.generator,r.speed_mps,r.post_tx_pct].join('/'))).size*100;
+const z=Object.keys(names).map(k=>{let s=q.filter(r=>r.policy===k);const mean=a=>s.reduce((t,r)=>t+r[a],0)/s.length;return {k,val:mean(v),cost:mean('mean_tx_B')/1000,exit:mean('no_exit')}}).sort((a,b)=>b.val-a.val);
+const ref=z.find(r=>r.k===el('reference').value);
+const signed=a=>(a>0?'+':'')+a.toFixed(3);
+el('counts').textContent=n.toLocaleString()+'개 지형  ·  '+q.length/10+'개 조건';
+el('take').textContent='Stop + risk  '+z.find(r=>r.k==='both').val.toFixed(3)+'%　|　'+names[ref.k]+' 대비 '+signed(z.find(r=>r.k==='both').val-ref.val)+'%p　|　최고 관측값 '+z[0].val.toFixed(3)+'%';
+el('rows').innerHTML='<div class="row header"><b>정책</b><span>전달률</span><b>'+v.toUpperCase()+' (%)</b><b>차이 (%p)</b><b>송신 (kB)</b><b>소진 (%)</b></div>'+z.map(r=>'<div class="row '+(r.k==='both'?'hit':'')+'"><span>'+names[r.k]+'</span><div class="track"><i style="width:'+r.val+'%;background:'+(r.k==='both'?'#007c6b':r.k==='fixed'?'#80529f':r.k===ref.k?'#122f48':'#537897')+'"></i></div><b>'+r.val.toFixed(3)+'</b><span>'+(r.k===ref.k?'기준':signed(r.val-ref.val))+'</span><span>'+r.cost.toFixed(2)+'</span><span>'+r.exit.toFixed(2)+'</span></div>').join('');
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',draw));draw();
+</script></body></html>

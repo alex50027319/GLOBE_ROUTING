@@ -1,0 +1,28 @@
+{
+  "byte": 1,
+  "weights": {
+    "0": -0.35,
+    "1": 0.35
+  },
+  "dev_ddr": {
+    "0": 0.78190625,
+    "1": 0.792625
+  },
+  "sha": {
+    "cdf_0_123.npz": "17e352560c0bc1669ad7112e17b7ff59c030544e6bfb60f4ae65aec5b9b830e8",
+    "cdf_0_2718.npz": "791349429138dc876a3c014b247010db7cb51aba19bb9ab157a2c03b36471c5a",
+    "cdf_0_314.npz": "bdab9c206f917b09a630e1c230cebe3b13e242616cbf500a54fe45c296da3903",
+    "cdf_0_42.npz": "079fe72ac36821f557832b5a4798428e7780a5a561efc1274cdb1af4d549f267",
+    "cdf_0_77.npz": "8cab8f832d378e5072c398fe3bd6a4c0c08f749265fc072ba10ac270356bf4ea",
+    "cdf_1_123.npz": "820fd28ac6e8fefdd9667b56db233920294cf49b9f8fab5d0d397f20eff7c3e9",
+    "cdf_1_2718.npz": "f887808e6e7a43a2db774423d93e027053967ec6b71b639c883399334962d7ac",
+    "cdf_1_314.npz": "dcc4bd3dea1be9979cef9955c6a05df8c56206e8daaa2547cd9094f6a3658e58",
+    "cdf_1_42.npz": "1dcca658e01d87281030aeebc7809a09119781444f161f6844bae76933d380c9",
+    "cdf_1_77.npz": "e900892a5f90cf0c0408e9083ab124906c1d8cd0cfa33aa4cbaa86f704c42673"
+  },
+  "code_sha": {
+    "experiment.py": "ec532820558fe855f83ce1da9c7a0c2aa38b25a77cc41309a851e38a6b09cbdc",
+    "policy.py": "4ff3e2ec58f6083295625d04c0c314dd315617371b68e2ab0270b85c7edbe8c8",
+    "train.py": "e2357017cb07a7758eed7d26976261d4118cd5d42afcb576cdcba00df17a1e45"
+  }
+}

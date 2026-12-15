@@ -1,5 +1,9 @@
 # SwitchGLOBE
 
+**2026-12-15 후속 연구**　[Echo-CDF 설계와 재현 명령](review/EchoCDF/README.md) · [13개 정책 비교 보고서 PDF](output/pdf/EchoCDF.pdf) · [조건별 결과](review/EchoCDF/cells.csv)
+
+기존 SwitchGLOBE는 그대로 유지했다. 후속 연구는 단일 목적지 3D 패킷 시뮬레이터에서 1 B 거리 벡터와 기한별 도착 확률을 평가한다.
+
 SwitchGLOBE는 동적 FANET에서 사용하는 **Global-to-Local policy distillation +
 predictive risk switching** 라우팅 알고리즘이다. 연구 개발 당시 Phase 12로 불렸던
 정책을 최종 알고리즘으로 고정하고, Phase 번호 대신 재현 가능한 학습 계보와 최종

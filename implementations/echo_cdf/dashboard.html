@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Echo-CDF · 조건별 정책 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#17344c;font:15px/1.5 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1230px;margin:auto;padding:30px}
+h1{margin:6px 0 8px;letter-spacing:-1px;font-size:30px}h2{font-size:19px;margin:0 0 12px}small,footer{color:#516675}
+header{color:#006e66;letter-spacing:2px;font:700 13px Arial}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 20px;margin:18px 0}label{font-size:13px;color:#475e71;font-weight:600}
+select{margin-top:5px;width:100%;border:1px solid #bfd3d9;background:white;border-radius:5px;color:#17344c;padding:9px 10px;font-size:15px}
+section{background:white;padding:20px;border:1px solid #dce7ea;border-radius:10px;margin-bottom:18px}
+#highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;color:#406070}
+b{display:block;font:700 29px/1.35 Arial;color:#00796c}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #e3eaee;padding:8px 10px}td:first-child,th:first-child{text-align:left}
+td:nth-child(2){width:33%;min-width:170px}th{font-size:13px;color:#4b6476}
+.bar{display:flex;align-items:center;gap:12px;justify-content:end}.rail{height:10px;background:#e7edf2;flex:1;border-radius:3px;overflow:hidden}
+i{display:block;height:100%;background:#869eb3}tr.best{background:#e3f6ef;font-weight:700}tr.best i{background:#00786a}
+tr.control{background:#eff4fe}tr.control i{background:#3f64ad}.up{color:#027166}.down{color:#a43f36}
+footer{font-size:13px}button{font:inherit;background:white;color:#233c55;border:1px solid #c1d4da;border-radius:5px;float:right;padding:6px 10px;cursor:pointer}
+@media(max-width:800px){main{padding:14px}nav{grid-template-columns:repeat(2,1fr)}#highlights{grid-template-columns:1fr}section{padding:12px}h1{font-size:22px}b{font-size:24px}}
+</style></head>
+<body><main><header>FANET　 /　 ECHO-CDF　　 2026.12.15</header>
+<h1>조건별 UAV 패킷 전달 성능</h1><button id="reset">초기화</button>
+<span id="size"></span><nav id="controls"></nav>
+<section id="highlights"></section>
+<section><h2>기한 내 전달률 순위</h2><div style="overflow-x:auto"><table>
+<thead><tr><th>정책</th><th>DDR (%)</th><th>기준 대비 (%p)</th><th>PDR (%)</th><th>지연 (ms)</th><th>홉 수</th><th>제어 (B)</th><th>송신 (B)</th></tr></thead>
+<tbody id="table"></tbody></table></div></section>
+<footer>전체 주입을 분모로 쓴다. 지연과 홉 수는 성공한 패킷의 평균이다. 제어는 네트워크 1초분이고 송신은 데이터와 ACK까지 포함한다. 모든 선택 조건의 셀을 균등 평균한다. 같은 지형의 HELLO 손실과 기한은 반복 관측이다. 세부 필터는 탐색용이며 통계 구간은 보고서에서 전체 지형 기준으로 제시한다. *는 논문 변형 및 구조 대조다.</footer></main>
+<script>
+const names=/*NAMES*/,cells=/*CELLS*/;
+const get=id=>document.getElementById(id);
+const labels={split:'시험 환경',population:'지형',generator:'생성기',speed_mps:'속도 (m/s)',post_tx_pct:'데이터 손실 (%)',hello:'HELLO 손실 (%)',deadline:'기한 (ms)',base:'차이 계산 기준'};
+const desc={test:'기본 시험',shift:'스트레스',ordinary:'일반',bottleneck:'병목','':'전체',...names};
+function build(split='test'){
+ const part=cells.filter(r=>r.split===split);
+ get('controls').innerHTML='';
+ for(const [k,label] of Object.entries(labels)){
+ const l=document.createElement('label'); l.textContent=label;
+ const s=document.createElement('select');s.id=k;
+ const values=k==='base'?Object.keys(names):k==='split'?['test','shift']:['',...new Set(part.map(r=>r[k]))];
+ for(const v of values)s.add(new Option(desc[v]??v,v));
+ if(k==='split')s.value=split;if(k==='base')s.value='stop';
+ s.onchange=k==='split'?()=>build(s.value):render;
+ l.appendChild(s);get('controls').appendChild(l);
+ }
+ render()
+}
+function render(){
+ const filters=Object.keys(labels).filter(k=>k!=='base').map(k=>[k,get(k).value]);
+ const part=cells.filter(r=>filters.every(([k,v])=>!v||String(r[k])===v));
+ const counts=new Set(part.map(r=>[r.population,r.generator,r.speed_mps,r.post_tx_pct].join('/')));
+ get('size').textContent='지형 '+(counts.size*part[0].n_keys).toLocaleString()+'개　·　정책 13개　·　선택 조건별 평균';
+ const rank=Object.keys(names).map(k=>{
+   const t=part.filter(r=>r.policy===k);
+   const mean=f=>t.reduce((s,r)=>s+f(r),0)/t.length;
+   const pdr=mean(r=>r.pdr);
+   return {k,pdr,ddr:mean(r=>r.ddr),ms:mean(r=>r.pdr*r.delay_ms)/pdr,hops:mean(r=>r.pdr*r.success_hops)/pdr,
+           c:mean(r=>r.control_bytes),tx:mean(r=>r.tx_total_bytes)}
+ }).sort((a,b)=>b.ddr-a.ddr);
+ const base=rank.find(r=>r.k===get('base').value),me=rank.find(r=>r.k==='cdf1');
+ const pp=d=>(d>0?'+':'')+d.toFixed(3);
+ get('highlights').innerHTML='<div>Echo-CDF 1 B · DDR<b>'+me.ddr.toFixed(3)+'%</b></div><div>'+names[base.k]+' 대비<b>'+pp(me.ddr-base.ddr)+'%p</b></div><div>같은 1 B 수동 규칙 대비<b>'+pp(me.ddr-rank.find(r=>r.k==='rule1').ddr)+'%p</b></div>';
+ get('table').innerHTML=rank.map(r=>'<tr class="'+(r===me?'best':r===base?'control':'')+'"><td>'+names[r.k]+'</td><td><div class="bar"><div class="rail"><i style="width:'+r.ddr+'%"></i></div>'+r.ddr.toFixed(3)+'</div></td><td class="'+(r.ddr>=base.ddr?'up':'down')+'">'+(r===base?'기준':pp(r.ddr-base.ddr))+'</td><td>'+r.pdr.toFixed(2)+'</td><td>'+(r.pdr?r.ms.toFixed(2):'—')+'</td><td>'+(r.pdr?r.hops.toFixed(2):'—')+'</td><td>'+r.c.toFixed(1)+'</td><td>'+r.tx.toFixed(1)+'</td></tr>').join('');
+}
+get('reset').onclick=()=>build();build();
+</script></body></html>

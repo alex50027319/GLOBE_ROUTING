@@ -1,0 +1,201 @@
+<!doctype html><html lang="ko"><meta charset="UTF-8">
+<title>Echo-CDF | UAV 패킷 라우팅 성능 검증</title>
+<style>
+@page{size:1280px 900px;margin:0}
+*{box-sizing:border-box}
+body{background:#e9eff1;margin:0;color:#16334a;font:19px/1.58 "Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+section{position:relative;width:1280px;height:900px;margin:24px auto;background:white;padding:48px 68px 62px;break-after:page}
+section:last-of-type{break-after:auto}
+@media print{body{background:white}section{margin:0}}
+header,footer{display:flex;justify-content:space-between;color:#00776e;font:700 15px Arial,sans-serif;letter-spacing:1.6px}
+header{border-top:5px solid #00776e;padding-top:14px}
+footer{position:absolute;bottom:28px;left:68px;right:68px;border-top:1px solid #c6d7dd;padding-top:13px;color:#557080;font-size:13px}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-1.5px;line-height:1.26;margin:18px 0 10px}
+h1{font-size:52px}h2{font-size:35px}h3{font-size:22px;margin-bottom:6px}
+p{margin-bottom:10px}.lead{color:#496171;font-size:20px;margin:6px 0 14px}
+strong,b{color:#006d66}a{color:#145e9b;text-underline-offset:4px}
+img{display:block;width:100%;margin:7px auto 12px}
+small,.note{font-size:16.5px;line-height:1.55;color:#4d6676}.num{font:700 50px/1.24 Arial;color:#00776e;letter-spacing:-1px}
+.stats,.two,.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:22px 0}
+.two{grid-template-columns:1fr 1fr;gap:36px}.stats{margin:34px 0}
+.stats div{border-top:2px solid #62afa5;border-bottom:1px solid #bfd4d9;padding:18px 0 20px}
+.stats small{display:block}.badge{background:#eaf5f3;padding:16px 21px;border-left:5px solid #00776e;margin:15px 0;font-size:18px}
+.warn{background:#fcf4ee;border-color:#b6521d}
+table{border-collapse:collapse;width:100%;font-size:17.5px;line-height:1.3;margin:18px 0 14px}
+th,td{text-align:right;padding:7px 12px;border-bottom:1px solid #d5e1e5}
+section:nth-of-type(12) td{padding:5px 12px}
+th{color:white;background:#15344a;font-weight:600}th:first-child,td:first-child{text-align:left}
+.active{background:#d9f2eb;color:#005e57;font-weight:700}.base{background:#eef3fa}
+pre,.eq{background:#123149;color:#ecfffc;padding:18px 22px;font:19px/1.55 Consolas,monospace;white-space:pre-wrap;margin:14px 0}
+.eq{font:22px/1.5 Georgia,serif}.small{font-size:17px}
+.ref{display:grid;grid-template-columns:36% 1fr;gap:18px;border-top:1px solid #c8d8dd;padding:13px 0;font-size:18px}
+.ref a{font-weight:bold}.flow{background:#eaf5f3;padding:17px 24px;margin:16px 0;display:flex;justify-content:space-between;font-weight:bold;color:#00675f}
+</style><body>
+<section>
+<header>FANET　 /　 RESEARCH REPORT <span>01　·　DECISION</span></header>
+<h1>Echo-CDF로 UAV 패킷을<br>기한 안에 더 많이 전달할 수 있을까?</h1>
+<p class="lead">5개 학습 시드와 13개 정책을 같은 3차원 동적 네트워크에서 비교했다. 시험 지형은 기본 1,600개와 스트레스 800개다.</p>
+<div class="stats"><div><small>기본 시험의 기한 내 전달률 · DDR</small><span class="num">78.06%</span><small>Stop only 74.52%　/　+3.53%p</small></div>
+<div><small>스트레스 시험의 DDR</small><span class="num">58.70%</span><small>Stop only 57.20%　/　+1.49%p</small></div>
+<div><small>기본 시험의 성공 패킷 지연 · p95</small><span class="num">32 ms</span><small>Stop only 37 ms　/　5 ms 감소</small></div></div>
+<div class="two"><div><h3>최종 연구안은 Echo-CDF 1 B</h3>
+<p>기존 위험 필터를 제거했다. 이웃이 마지막으로 들은 노드 목록과 목적지까지의 남은 홉 수 단서를 결합한다. 후보마다 도착시간 분포를 학습해 패킷에 남은 시간에 맞춰 다음 중계기를 고른다.</p></div>
+<div><h3>개선의 대부분은 정보와 규칙에서 나왔다</h3>
+<p>같은 1 B를 쓰는 수동 규칙도 77.87%에 도달했다. 학습의 추가 이득은 +0.19%p다. 12개 비교 보정 후 구간에 0이 포함되므로 학습의 독립 우위는 유보한다.</p></div></div>
+<div class="badge"><b>권고</b>　논문의 핵심 가설을 “제한된 이웃 정보로 짧은 기한의 전달 실패를 얼마나 줄일 수 있는가”로 좁힌다. 실기 후보를 고를 때는 비용이 낮은 1 B 규칙을 필수 대조로 유지한다. 이 보고서의 수치는 단일 목적지 합성 시뮬레이션 결과다.</div>
+</section>
+
+<section>
+<header>BASELINE AUDIT <span>02　·　STOP ONLY / STOP + RISK</span></header>
+<h2>위험 필터는 바뀐 경로 77건에서 순이득이 없었다</h2>
+<p class="lead">기존 Colab 실험에서 지형·HELLO 손실·기한이 같은 12,800쌍을 다시 맞췄다. Stop only를 주 대조로 남겼다.</p>
+<div class="two"><div><h3>두 정책이 거의 같았던 이유</h3>
+<p>두 정책은 같은 5분할 모델로 후보의 이득과 나중에 개입할 가치를 비교한다. Stop only도 이미 예측 표준편차와 0.02를 차감한다. Stop + risk는 여기에 출구 소진 위험 차이의 보수적 추정값이 0.02보다 큰 후보를 배제한다.</p>
+<p>추가 필터가 개입 여부를 바꾼 경우는 66건이다. 다른 후보로 개입한 경우까지 합쳐 경로가 달라진 비중은 0.60%였다.</p></div>
+<div><h3>기존 자료에서 두 정책의 정시 도착 여부</h3>
+<table><tr><th>Stop only</th><th>+ risk 정시</th><th>+ risk 지연·실패</th></tr>
+<tr class="active"><td>정시</td><td>9,579</td><td>1</td></tr>
+<tr><td>지연·실패</td><td>1</td><td>3,219</td></tr></table>
+<p>각각 9,580건이 정시 도착했다. DDR은 모두 74.844%다. 추가 필터의 차이는 0.000%p이고 기존 95% 대응 구간은 [−0.023, +0.023]%p다.</p></div></div>
+<h3>새 시험에서도 같은 현상이 반복됐다</h3>
+<table><tr><th>신규 자료</th><th>대응 쌍</th><th>경로 변경</th><th>필터 단독 정시</th><th>Stop 단독 정시</th><th>필터의 DDR 차이</th></tr>
+<tr><td>기본</td><td>12,800</td><td>80</td><td>0</td><td>1</td><td>−0.0078%p</td></tr>
+<tr><td>스트레스</td><td>6,400</td><td>61</td><td>0</td><td>1</td><td>−0.0156%p</td></tr></table>
+<div class="badge">기존 시험 결과로 설계 방향을 정했다. 학습 후 성능을 판단할 때는 그 키를 재사용하지 않았다. 기존 두 정책은 원인 분석과 재현용으로만 보존했다. Echo-CDF에는 별도 위험 차단 단계가 없다.</div>
+</section>
+
+<section>
+<header>METHOD <span>03　·　LOCAL INFORMATION + RETURN DISTRIBUTION</span></header>
+<h2>후보 중계기가 제시간에 보낼 가능성을 계산한다</h2>
+<p class="lead">동적 그래프 G(t)에서 각 기체는 실제로 수신한 비컨과 패킷 이력만 사용한다. 목표는 기한 D 내 도착 확률의 최대화다.</p>
+<div class="flow"><span>① 이전 HELLO 수신 목록</span><span>→</span><span>② 홉 수와 후속 노드 1 B</span><span>→</span><span>③ 후보별 시간 분포</span><span>→</span><span>④ 다음 홉</span></div>
+<div class="two"><div><h3>출구 정보와 거리 벡터</h3>
+<p class="small">기본 HELLO의 24비트 수신 목록에서 이미 방문한 노드를 빼고, 현재 후보 밖의 출구와 목적지 접촉 여부를 찾는다. 송신자는 양방향 수신 이력과 예측 수명 50 ms 이상인 연결을 사용한다. 목적지까지의 추정 홉 수 h(3비트, 1~7)와 후속 노드 ID(5비트)를 광고한다. 미확인은 0이다.</p>
+<p class="small">자신으로 되돌아오는 광고는 전파하지 않는다. 패킷이 이미 거친 노드를 가리키면 보너스를 주지 않는다. 오래된 정보나 길이 3 이상의 순환 가능성이 남아 있어, 방문 마스크와 TTL을 별도로 둔다.</p></div>
+<div><h3>분포형 Monte Carlo 정책 개선</h3>
+<p class="small">규칙 경로의 각 분기에서 모든 후보를 한 번씩 강제 선택한 후 규칙으로 완주한다. 성공 시간을 5 ms 단위 20칸으로 나누고 100 ms 초과 도착과 실패를 따로 기록한다. 이 22개 범주의 확률을 후보별로 예측한다.</p>
+<p class="small">후보 특징과 집합 요약 84개를 넣는 64·48 은닉층 MLP다. 지형명, 미래 연결, 실제 손실률과 노드 번호는 신경망 입력에서 제외했다. 훈련용 분기 시뮬레이션은 추론 중 호출하지 않는다.</p></div></div>
+<div class="eq">g = z + 5 I<sub>direct</sub> + I<sub>outside</sub> − 1.2 I<sub>empty</sub> + I<sub>valid</sub> (3.5 − 0.48 h)<br>
+S = F̂(5 ⌊(D − t) / 5⌋) + 0.25 P̂(delivery) − 0.002 Ê[min(K, 20)] + 0.35 g</div>
+<p class="note">z는 전진 거리·거리 여유·예측 수명을 반영한 기존 점수다. direct는 후보의 목적지 수신 이력과 예측 거리 ≤153 m, outside는 현재 후보 밖의 출구, empty는 미방문 출구 부재다. t는 경과 ms, K는 1부터 센 시간 범주다. F̂는 남은 시간 내 도착 확률이며 음수 기한에서는 0이다. 직접 전달을 우선하고 그 외에는 매 홉 S 최댓값을 택한다. 전역 최적성 보장은 없다.</p>
+</section>
+
+<section>
+<header>PROTOCOL <span>04　·　TRAINING / SELECTION / TEST</span></header>
+<h2>검증으로 설정을 고정하고 2,400개 새 지형에 적용했다</h2>
+<p class="lead">각 시험 조건에서 동일한 지형과 송신 시각·송수신 노드·시도 번호별 손실 난수를 모든 정책에 적용했다.</p>
+<table><tr><th>구간</th><th>지형 수</th><th>속도 m/s</th><th>데이터 손실</th><th>HELLO 손실</th><th>좌표 잡음 σ</th></tr>
+<tr><td>훈련</td><td>3,200</td><td>10 · 30</td><td>0 · 15%</td><td>10 또는 25%</td><td>0 m</td></tr>
+<tr><td>설정 선택</td><td>800</td><td>10 · 30</td><td>0 · 15%</td><td>10 · 25%</td><td>0 m</td></tr>
+<tr class="active"><td>기본 시험</td><td>1,600</td><td>10 · 30</td><td>0 · 15%</td><td>10 · 25%</td><td>0 m</td></tr>
+<tr><td>스트레스</td><td>800</td><td>20 · 40</td><td>10 · 25%</td><td>30 · 40%</td><td>3 m</td></tr></table>
+<div class="two"><div><h3>공통 전달 환경</h3>
+<p class="small">480 × 480 × 80 m 공간에 24대, 반경 150 m, 단일 목적지와 512 B 패킷 한 개를 둔다. 병목 A·B와 일반 A·B의 4가지 고정 생성기를 쓴다. 기체 위치는 50 ms 간격의 궤적에서 보간한다.</p>
+<p class="small">HELLO는 0.5초 주기에 ±10% 지터를 준다. 양방향 확인과 1초 만료를 적용한다. 전송 시도는 5 ms씩 최대 3회이며 재시도 전 1·2 ms를 기다린다. TTL은 16, 막다른 곳에서 역추적은 1회 허용한다. 링크 성공은 다음 홉을 고른 후 결정한다.</p></div>
+<div><h3>학습 예산과 비교 범위</h3>
+<p class="small">Echo-CDF를 두 정보 예산과 5개 시드로 CPU에서 새로 훈련했다. 1 B 모델의 학습 자료는 8,115개 분기와 후보 결과 48,108건이다. Stop의 42,104쌍과 8,007개 분기는 하나의 교차 적합 앙상블에 쓰였다.</p>
+<p class="small">Colab A100에서 훈련한 RDQN과 GAT 가중치 및 Evo의 Q표를 불러와 모두 CPU로 재추론했다. 기존 모델은 HELLO 손실 10%로 학습했다. 새 모델은 반복 번호별로 10%와 25%를 번갈아 적용했다. 정보량과 학습 경험 수는 정책마다 다르다.</p></div></div>
+<div class="badge">기본 281,600행과 스트레스 140,800행을 저장했다. 기한 입력이 없는 정책은 같은 경로를 네 기한으로 채점했다. 동일 지형의 시드·기한·HELLO 조건을 먼저 평균해 독립 표본 수를 부풀리지 않았다.</div>
+</section>
+
+<section>
+<header>DELIVERY <span>05　·　13 POLICIES</span></header>
+<h2>기본 시험의 DDR은 78.06%, PDR은 81.32%였다</h2>
+<p class="lead">색이 채워진 점은 정시 도착률, 빈 점은 최종 전달률이다. 두 점의 간격은 늦게 도착한 패킷의 비중이다.</p>
+{{delivery}}
+<p class="note">DDR = 기한 내 도착 수 / 전체 주입 수, PDR = 도착 수 / 전체 주입 수. 기한은 25·35·50·100 ms를 균등 반영했다. 처음부터 단절된 지형을 포함한다. 기본 시험에서 연결된 지형만 보면 Echo-CDF 89.40%, Stop only 85.35%다.</p>
+<p class="note">* Evo-QGeo와 RDQN-HERP는 기존 코드의 변형판이다. GAT-GRU-DDQN은 구조 대조다. Evo의 성능은 Q 항의 크기에 매우 민감했다. 이 결과로 원 논문 알고리즘의 절대 순위를 판단할 수 없다.</p>
+</section>
+<section>
+<header>PAIRED EFFECTS <span>06　·　10,000 STRATIFIED BOOTSTRAPS</span></header>
+<h2>Stop 대비 개선은 뚜렷하다. 학습만의 이득은 작다</h2>
+<p class="lead">점은 Echo-CDF 1 B에서 각 대조군의 DDR을 뺀 값이다. 막대는 시험별 12개 비교를 보정한 대응 구간이다.</p>
+{{paired}}
+<p class="note">생성기 4종 × 속도 2종 × 데이터 손실 2종의 16개 층에서 지형을 10,000회 대응 복원추출했다. 개별 95%와 Bonferroni 가족 95% 구간을 산출했다. 주황색 구간은 0을 포함한다. 축을 읽기 쉽도록 Evo만 그림에서 생략하고 보정에는 포함했다.</p>
+<div class="badge">기본 시험에서 Stop 대비 +3.534%p, 개별 구간 [2.895, 4.200], 보정 구간 [2.620, 4.502]다. 같은 1 B 규칙 대비 +0.191%p, 개별 구간 [0.045, 0.352], 보정 구간 [−0.024, 0.438]이다. 시드 평균에 대한 지형 변동을 나타낸다.</div>
+</section>
+<section>
+<header>DEADLINE SENSITIVITY <span>07　·　25 / 35 / 50 / 100 MS</span></header>
+<h2>25 ms 기한에서 Stop 대비 이득이 5.35%p로 가장 컸다</h2>
+<p class="lead">숫자는 각 기한에서 Stop only와의 차이(%p)다. 두 그래프의 세로축 범위가 다르다.</p>
+{{deadlines}}
+<div class="two"><div><h3>기한이 길면 격차가 줄어든다</h3>
+<p class="small">기본 시험에서 25 ms DDR은 65.75%에서 71.10%로 높아졌다. 100 ms에서는 79.34%와 81.31%로 차이가 1.97%p였다. 실제 트래픽의 기한 구성에 따라 평균 개선 폭도 달라진다.</p></div>
+<div><h3>반복 개입의 효과는 확인되지 않았다</h3>
+<p class="small">기본 시험에서 같은 모델이 처음 한 번만 규칙을 바꾸도록 제한하면 78.056%다. 매 홉 선택과의 차이는 +0.0016%p였다. 지형별 4승·6패·1,590동률로 별도 기여를 주장할 근거가 약하다.</p></div></div>
+</section>
+<section>
+<header>RESOURCE COST <span>08　·　LATENCY / HOPS / BYTES</span></header>
+<h2>제어량은 늘었지만 정시 도착 1건당 송신량은 5.1% 줄었다</h2>
+<p class="lead">기본 시험의 주요 정책을 비교했다. 네 지표 모두 작을수록 좋다. 지연과 홉 수는 성공한 패킷에 한정했다.</p>
+{{resources}}
+<div class="two"><div><h3>공통 성공 쌍에서도 지연이 줄었다</h3>
+<p class="small">두 정책 모두 전달한 50,610개 반복 관측에서 Echo-CDF의 평균 지연은 Stop보다 1.14 ms 짧았다. p95는 37 ms에서 32 ms로 줄었다. 각 방법의 성공 표본 구성이 달라지는 영향을 줄여도 방향이 같다.</p></div>
+<div><h3>1 B는 HELLO 한 건당 추가량이다</h3>
+<p class="small">네트워크의 1초 제어량은 4,342.14 B에서 4,390.11 B로 증가했다. 데이터·ACK까지 합친 주입당 송신량은 43.51 B 감소했다. 정시 1건당 비용은 9,201.5 B에서 8,729.2 B로 줄었다.</p></div></div>
+<p class="note">송신량 = 1초간 HELLO 수 × (62 B + 확장) + 위치 서비스 1,368 B + 시도 수 × 551 B + 성공 홉 × 14 B. 송신량의 합을 정시 도착 수로 나눴다. 제어량은 1초에 패킷 한 건을 주입하는 비용 모형에 의존한다.</p>
+</section>
+<section>
+<header>CONDITION SHIFT <span>09　·　MOBILITY / HELLO LOSS</span></header>
+<h2>기본 시험 이득의 약 76%가 병목 A에 집중됐다</h2>
+<p class="lead">셀은 Echo-CDF와 Stop의 DDR 차이(%p)다. 열은 명목 속도와 HELLO 손실률이다. 데이터 손실과 기한은 평균했다.</p>
+{{robustness}}
+<p>기본 시험의 병목 A에서 +10.80%p, 일반 B에서는 +0.075%p였다. 네 생성기의 가중치가 같아 병목 A가 전체 +3.534%p 중 2.70%p를 설명한다. 일반 B 중심의 환경에 이 수치를 그대로 적용하기 어렵다.</p>
+<div class="badge warn">스트레스에서는 Stop 대비 +1.494%p로 줄었다. 보정 구간은 [0.499, 2.617]이다. 같은 1 B 규칙 대비 차이는 +0.119%p [−0.450, 0.728]였고, 일반 B에서는 오히려 0.413%p 낮았다. 속도·잡음·손실이 함께 변했으므로 한 요인의 인과 효과로 볼 수 없다.</div>
+</section>
+<section>
+<header>MODEL DIAGNOSTICS <span>10　·　FIT / SELECTION / CALIBRATION</span></header>
+<h2>스트레스 조건에서 정시 도착 확률을 과대평가했다</h2>
+<p class="lead">좌측은 5개 학습 시드의 평균과 범위, 중앙은 별도 개입 문턱이 없는 설정, 우측은 예측 확률과 관측 빈도의 관계다.</p>
+{{learning}}
+<div class="two"><div><h3>선택은 검증 지형에서만 진행했다</h3>
+<p class="small">정보 예산별로 계수 5개와 개입 문턱 0.035를 둔 설정 3개를 시험했다. 최고 DDR은 0 B 78.191%, 1 B 79.263%다. 0.2%p 기준을 넘어 1 B와 가중치 0.35를 고정했다. 최초 검증 결과와 탐색 확장 기록을 함께 남겼다.</p></div>
+<div><h3>신뢰도 진단은 규칙 정책의 첫 분기를 사용했다</h3>
+<p class="small">실제 규칙 선택 후보의 예측치를 10개 동일 폭 구간으로 나눴다. 기본 시험 평균 예측 72.71%와 관측 73.78%에 비해, 스트레스는 63.18%와 52.29%였다. Brier 점수는 0.092에서 0.165로 악화됐다. 모든 홉의 신뢰도를 뜻하지 않는다.</p></div></div>
+<p class="note">9,638개 매개변수에 대해 상태별 동일 가중치로 교차 엔트로피와 누적확률 제곱오차의 2배를 더했다. AdamW, 배치 512, 25 epoch, 학습률 0.003에서 19번째 epoch에 0.0009로 낮췄다. 1 B의 기본 시험 시드별 DDR은 77.961~78.133%다.</p>
+</section>
+<section>
+<header>PACKET REPLAY <span>11　·　COUNTEREXAMPLES</span></header>
+<h2>같은 홉 수라도 재전송 한 번이 기한 충족을 가른다</h2>
+<p class="lead">각 칸은 5 ms의 송신 시도다. 붉은 ×는 손실, 빈 간격은 재시도 대기, 점선은 25 ms 기한이다. 숫자는 송수신 노드 ID다.</p>
+{{traces}}
+<div class="two"><div><h3>A　마지막 링크 변경으로 6 ms 단축</h3>
+<p class="small">8번 기체가 14번 대신 5번을 선택했다. 14→7에서 발생한 한 번의 손실을 피해 31 ms에서 25 ms로 줄었다. 시뮬레이터는 송신 전에 손실 결과를 제공하지 않는다.</p></div>
+<div><h3>B　첫 분기 변경으로 12 ms 증가</h3>
+<p class="small">1번이 3번 대신 9번을 선택했다. 첫 링크와 20→23에서 손실이 발생해 15 ms가 27 ms로 늘었다. 두 사례 모두 5개 시드에서 경로가 일치했다. 결과를 확인한 뒤 고른 설명용 사례다.</p></div></div>
+</section>
+
+<section>
+<header>FULL RESULTS <span>12　·　REFERENCE CONDITIONS</span></header>
+<h2>동일한 시험 지형에서 다시 추론한 13개 정책</h2>
+<p class="lead">기본 시험 평균이다. 0 B와 1 B는 기존 HELLO에 더한 양이다. 모든 정책에 직접 전달·재전송·역추적 규칙이 같다.</p>
+{{numbers}}
+<p class="note">제어 B는 네트워크 1초 합계다. 송신 B는 한 패킷을 주입한 전체 송신량이다. GAT가 매 시도마다 64개 float32 은닉값을 전달하는 구현에서는 256 B가 추가로 필요할 수 있다. 표는 그 전송을 가정하지 않았다.</p>
+<p class="note">1 B 규칙 대비 Echo-CDF의 정시 도착 전환은 227건, 역전은 105건이었다. 64,000개 반복 관측을 지형 단위로 묶으면 44승·33패·1,523동률이다. 스트레스와 세부 조건 수치는 metrics.csv, cells.csv와 bootstrap.csv에 수록했다.</p>
+</section>
+<section>
+<header>RELATED WORK <span>13　·　SOURCES AND SCOPE</span></header>
+<h2>관련 연구에서 가져온 설계 원리와 측정 지표</h2>
+<p class="lead">논문 제목을 누르면 원문으로 연결된다. 연구마다 무선 계층과 이동성이 달라, 원문의 수치를 자체 순위에 섞지 않았다.</p>
+<div class="ref"><a href="https://link.springer.com/article/10.1007/s44443-026-01229-w">TLQ-Geo · FANET, 2026</a><div>속도 변화에 따른 PDR, 지연, 제어 오버헤드를 함께 평가했다. 여기서는 속도별 전달률과 실제 모형에서 계산한 제어 바이트를 제시했다. 수명·에너지 비교는 보류했다.</div></div>
+<div class="ref"><a href="https://www.mdpi.com/2504-446X/10/2/150">Evo-QGeo · Drones, 2026</a><div>링크 변화와 라우팅 공백을 함께 평가하는 관점을 반영했다. 저장소 변형판은 PRR과 이웃 Q 교환을 단순화했다. 로컬 Q표의 낮은 점수는 원 논문의 재현 수치로 해석할 수 없다.</div></div>
+<div class="ref"><a href="https://arxiv.org/abs/2612.03287">Cross-Layer Graph-RL · 2026.12</a><div>UAV–UGV 메시에서 다음 중계의 송신 기회를 고려한다. 이번 모형은 이웃의 목적지 방향 출구 단서만 전달한다. 슬롯 임대와 TDMA 스케줄링은 구현하지 않았다.</div></div>
+<div class="ref"><a href="https://arxiv.org/abs/2603.04353">A Constrained RL Approach · 2026.03</a><div>지연 민감 트래픽의 정시 전달과 자원 비용을 함께 본다. 이번 실험에서는 DDR과 정시 도착 1건당 송신량을 보고하며 다중 흐름의 처리량 최적화는 범위 밖이다.</div></div>
+<div class="ref"><a href="https://arxiv.org/abs/2609.03590">Prior-Guided Heuristics · 2026.09</a><div>휴리스틱과 학습을 결합하는 접근을 참고했다. 동일한 정보를 쓰는 규칙과 학습기를 별도로 평가해 추가 이득을 확인했다. 위 arXiv 세 편은 공개 원고를 참조했다.</div></div>
+<div class="ref"><a href="https://proceedings.mlr.press/v235/farebrother24a.html">Farebrother et al. · ICML 2024</a><div>가치 학습을 분류 문제로 바꾸는 접근을 도착시간 범주에 적용했다. 누적확률 손실과 실패 범주, 선택 점수는 본 실험에서 정한 설계다.</div></div>
+<div class="ref"><a href="https://www.rfc-editor.org/rfc/rfc8966.html">Babel · RFC 8966</a><div>거리 벡터의 순환 방지 문제를 점검했다. 본 실험의 1 B 요약에는 Babel의 전체 실행 가능성 검사와 시퀀스 번호 관리가 없다. 순환 없는 경로를 보증하지 않는다.</div></div>
+</section>
+<section>
+<header>VALIDITY AND NEXT TEST <span>14　·　REPRODUCIBILITY</span></header>
+<h2>검증한 범위와 다음 실험의 판단 기준</h2>
+<div class="two"><div><h3>비교 모델과 계산 환경</h3>
+<p class="small">RDQN-HERP 변형은 Dueling NoisyNet과 Double DQN, GAT 구조 대조는 그래프 주의와 순환 상태를 사용한다. 두 모델은 은닉층 64, 1단계 TD와 배치 64로 학습했다. 그 결과를 이번 새 환경에서 다시 추론했다.</p>
+<p class="small">시드별 학습 전이는 RDQN 9,463~9,835회, GAT 9,561~9,942회, Evo 18,091~18,480회다. 과거 Colab 결과 3,328건을 로컬에서 대조해 전달 여부는 전부 일치했다. GAT 시드 2718의 경로 한 건은 달랐고 양쪽 모두 실패했다. 원인은 미확정이다.</p>
+</div><div><h3>실시간 적용에 남은 제약</h3>
+<p class="small">Ryzen 5 5600X에서 검증 분기 1,318건의 후보 순위 계산 중앙값은 규칙 172 μs, Echo-CDF 228 μs, Stop 242 μs였다. 캐시를 비우고 100 ms 기한에서 측정했다. 후보 생성과 송신 코딩은 제외했다. 규칙도 동일한 특징을 계산하므로 최적화된 최소 시간은 아니다.</p>
+<p class="small">연산 지연·무선 경합·가변 프레임 시간은 가상 지연에 넣지 않았다. 실제 비행, 배터리, 다중 패킷 처리량, 지형 차폐와 다중 목적지 확장성은 검증하지 않았다. 위치 서비스는 신뢰성 있게 수신한다고 가정했다.</p></div></div>
+<div class="badge"><b>후속 검증의 순서</b>　이 설정을 고정해 독립 이동 생성기와 실제 무선 경합이 있는 ns-3 환경에서 새 키로 검증한다. 1 B 수동 규칙과 같은 학습 조건을 쓴 대조를 두고, 규칙 대비 DDR 보정 구간의 하한이 0보다 높고 비용 허용치를 지켰을 때만 학습 자체의 우위를 주장한다. 다수 목적지와 링크 비대칭을 추가하고 확률 보정은 별도 검증 자료에서만 수행한다.</div>
+<pre>python -B -m implementations.echo_cdf --index 1584 --deadline 25 --seed 42
+python -B -m implementations.echo_cdf --index 2376 --deadline 25 --seed 42</pre>
+<p class="note">저장소 루트에서 실행하면 각 패킷을 다시 전송해 저장된 경로·시간·송신량과 대조한다. 전체 명령은 review/EchoCDF/README.md에 있다. selection.json은 코드와 모델의 SHA-256을, data_sha.json은 결과 파일의 해시를 기록한다.</p>
+</section></body></html>
