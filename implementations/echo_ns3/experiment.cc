@@ -215,6 +215,7 @@ struct Simulation {
         if(proto==Hello && p->GetSize()==Hsize) {
             auto& e=tables[u].at(b[0]);
             e.p=readVec(b,1);e.vel=readVec(b,13);e.time=get(b,25)*1e-6;
+            if(policy.adaptive()) e.rxDistance=len(e.p-mob[u]->GetPosition());
             e.echo=bitmap(b,29);e.word=b[32];helloRx++;
             return true;
         }
@@ -252,7 +253,7 @@ struct Simulation {
         int v=j.returning?j.prev:policy.choose(table,s,j.tried,j.last);
         if(policy.rescue() && !(b[6]&4) && !j.returning){
             bool stuck=(v<0 && (j.prev<0 || (b[6]&3))) || j.attempts==2;
-            if(policy.name!="late" && v>=0 && v!=dst){
+            if(policy.name!="late" && !policy.extended(table,now()) && v>=0 && v!=dst){
                 const auto& e=table[v];
                 bool route=e.word && !(s.seen&bit(e.word&31));
                 double progress=len(s.goal-s.pos)-len(e.p+(now()-e.time)*e.vel-s.goal);

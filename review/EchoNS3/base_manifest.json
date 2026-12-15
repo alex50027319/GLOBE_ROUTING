@@ -1,0 +1,33 @@
+{
+  "ns3": "3.46-2 Ubuntu 26.04 amd64",
+  "compiler": "g++ 15.2.0 -std=c++20 -O2",
+  "binary_sha256": "1cf9aa5179e68fa92f1e6b2df6eeb0fead8ad5d64f38091f3a387d22b4235366",
+  "checkpoint_concat_sha256": "81dd3abf49d85dc5c837f08c72f5311d81955524c05d55e94491b4ff6f7d41d0",
+  "runs": 21504,
+  "injections": 258048,
+  "bootstrap_draws": 10000,
+  "sha256": {
+    "implementations/echo_ns3/analyze.py": "b0a20095fc4cc3c97d7ed85473ac4f3cfc38ba1e10308fe6c655e1f44b80a6bc",
+    "implementations/echo_ns3/experiment.cc": "726ea163717ec15c42490c22efc6fddeccb24af7bcff81de896c479d8b6cf769",
+    "implementations/echo_ns3/policy.h": "8a474e893e6072faa07e36204e5ef8f246ff26586e15986c75510453f5214523",
+    "implementations/echo_ns3/prepare.py": "c44abebb4e6b59cd51f2362d5e5ac3b27be1c1f2332b0f96e397308ff3c98199",
+    "implementations/echo_ns3/run.py": "99152e6ffc3567d4c375830ed182d70104c6a145db45a02a9d2c88c710fae10a",
+    "implementations/onward/mobility.py": "9d9ea4b5132bdfbc7a7c8ef25abe110b4db222dfc597a573e2ac2bbeeb30b056",
+    "review/EchoEnergy/models/cdf_1_123.npz": "91a4943b02b6a5f92d4c67e45b9834788c62d5cee074ccc814b39e912d988809",
+    "review/EchoEnergy/models/cdf_1_2718.npz": "ba4f180d5d33036671a045d0727950b34e73a7600de151bdcc43c88456ed5c24",
+    "review/EchoEnergy/models/cdf_1_314.npz": "741e42427e601094ea89e10fc4c9ed6581f11eab4842e67d0ac696e76b217dcf",
+    "review/EchoEnergy/models/cdf_1_42.npz": "35bd0f288ddd79f62b6d3c4925b94727aecf654f1e38c8f6cac226fd39ad7349",
+    "review/EchoEnergy/models/cdf_1_77.npz": "713ae857c0eaeef8b939d5b58913863d97107373853377728b8a74efd91c6b71",
+    "review/EchoNS3/cells.csv": "658c89175b27029d72b0e71ff29c6b84b069fce9c068f9171e09ce2b0209a986",
+    "review/EchoNS3/dev.csv.gz": "6c7c3f0f108e6dad33323bb107fb34cb9fd75e117fc3ce36f2c155029249059d",
+    "review/EchoNS3/dev_keys.csv": "bdb0ed16df5c57bbfe204e5081034998c5cfa7542791f8ea2b6aefb34708d630",
+    "review/EchoNS3/development.csv": "e87fdcccbbd3c4080e5fc8f984d98e957d5e74e55815d71de629e851442ea85b",
+    "review/EchoNS3/intervals.csv": "c7218ccf11680cfb7a6e27160be59dbbc0397bc2b3af2b2d203bce02a8dea7ce",
+    "review/EchoNS3/metrics.csv": "b5a638f24f230673bba77d0e78054dc80e4e79cd9d495753b89fb85bc39d1900",
+    "review/EchoNS3/PLAN.md": "b3790ce3ff96a538847ed892188da7c3c66ed5cfe41a275c5b5dcd1852050c78",
+    "review/EchoNS3/populations.csv": "441a4d6a9f1f8935a5d3b11c700da64cc9704668944b59a20b6206d032ea40df",
+    "review/EchoNS3/test.csv.gz": "4f01d74cd58c333328619d60780dbf004270dda9dae78a50f6d78ed20d0efa1b",
+    "review/EchoNS3/test_keys.csv": "cdc515e6a2cb11cb3d580563ccd8128d603b24ae9dd8b33c430b872a3991e85a",
+    "review/EchoNS3/wide.csv.gz": "7f78464e76469b7efac7572f417a5f34c61118ae6ac7638157ad6ad9ecf4a019"
+  }
+}

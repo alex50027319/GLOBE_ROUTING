@@ -50,6 +50,17 @@ class Check(unittest.TestCase):
                                    table.at[(r.channel,r.reference),'ddr8'],places=5)
             self.assertEqual(r.coverage,.9875)
 
+    def test_followup(self):
+        from implementations.echo_ns3.analyze import EXTRA
+        d=validate(pd.read_csv(OUT/'extra.csv.gz'),pd.read_csv(OUT/'extra_keys.csv'),24,policies=EXTRA)
+        by_method={m:g.sort_values(['seed','channel']).reset_index(drop=True) for m,g in d.groupby('policy')}
+        ref=by_method['rescue']
+        new=by_method['adaptive']
+        hard=ref.channel!='soft'
+        cols=[f'd{i}' for i in range(12)]+['attempts','duplicates','data_frames','total_j']
+        pd.testing.assert_frame_equal(ref.loc[hard,cols],new.loc[hard,cols])
+        self.assertGreater(new.loc[~hard,'ok8'].sum(),ref.loc[~hard,'ok8'].sum())
+
     def test_hashes(self):
         for name,digest in json.loads((OUT/'manifest.json').read_text())['sha256'].items():
             self.assertEqual(sha(Path(name)),digest,name)

@@ -69,6 +69,7 @@ struct Entry {
     Vector p, vel;
     uint32_t echo=0;
     int word=0;
+    double rxDistance=0; // local position at reception vs position in the HELLO
 };
 using Table=array<Entry,N>;
 struct State {
@@ -169,11 +170,19 @@ inline std::vector<Action> candidates(const Table& t, const State& s, bool mutua
 struct Policy {
     std::string name;
     std::vector<Network> nets;
-    bool rescue() const {return name=="rescue"||name=="simple"||name=="late"||name=="noMemory"||name=="noProbe";}
+    bool adaptive() const {return name=="adaptive"||name=="light"||name=="fast";}
+    bool rescue() const {return name=="rescue"||name=="simple"||name=="late"||name=="noMemory"||name=="noProbe"||adaptive();}
+    bool extended(const Table& t, double now) const {
+        if(!adaptive()) return false;
+        return std::any_of(t.begin(),t.end(),[now](const Entry& e){
+            return e.rxDistance>155. && now-e.time<=1.;
+        });
+    }
     bool guarded() const {return name=="guard"||name=="rule"||rescue();}
     bool probe() const {return (guarded() && name!="noProbe") || name=="probe";}
     int choose(const Table& t, const State& s, uint32_t tried, int last) const {
-        double range=name=="wide"?225.:R;
+        bool longLink=extended(t,s.now);
+        double range=(name=="wide"||longLink)?225.:R;
         auto all=candidates(t,s,name=="mutual",0,range);
         if(last>=0) {
             if(name=="expanded"||name=="mutual"||name=="greedy") return last;
@@ -197,12 +206,12 @@ struct Policy {
         for(auto& a:all) {
             const auto& e=t[a.id];
             double val=0;
-            if(name!="rule"&&name!="simple"&&name!="greedy")
+            if(name!="rule"&&name!="simple"&&name!="light"&&name!="greedy")
                 for(auto& n:nets) val+=n.value(a.x,8.-s.elapsed)/nets.size();
             val+=.35*a.prior-.12*a.range2;
             if(name=="greedy") val=a.progress;
             if(guarded()) {
-                bool mem=name!="noMemory";
+                bool mem=name!="noMemory"&&name!="fast";
                 bool success=mem && e.ack>e.fail && s.now-e.ack<.35;
                 bool failure=mem && e.fail>e.ack && s.now-e.fail<.35;
                 if(failure) val-=5.;

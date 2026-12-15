@@ -20,7 +20,7 @@ def main():
     p.add_argument('directory',type=Path)
     p.add_argument('output',type=Path)
     p.add_argument('--channels',nargs='+',default=CHANNELS,choices=CHANNELS)
-    p.add_argument('--policies',nargs='+',default=POLICIES,choices=POLICIES+['wide','rule','greedy','probe'])
+    p.add_argument('--policies',nargs='+',default=POLICIES,choices=POLICIES+['wide','rule','greedy','probe','adaptive','light','fast'])
     p.add_argument('--jobs',type=int,default=7)
     a=p.parse_args()
     root=a.directory
